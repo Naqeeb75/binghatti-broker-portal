@@ -99,11 +99,21 @@
 
 .explore-filters {
   display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 10px;
+}
+
+.filters-row {
+  display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 24px;
   flex-wrap: wrap;
-  margin-top: 10px;
+}
+
+.filters-row--bottom {
+  justify-content: flex-end;
 }
 
 .filters-left,
@@ -114,11 +124,37 @@
   flex-wrap: wrap;
 }
 
+.filters-right--price {
+  justify-content: flex-end;
+}
+
 .filters-label {
   font-size: 14px;
   letter-spacing: 1.4px;
   text-transform: uppercase;
   color: rgba(255, 255, 255);
+}
+
+.search-input {
+  min-width: 220px;
+  height: 28px;
+  padding: 0 12px;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  background: rgba(0, 0, 0, 0.6);
+  color: #ffffff;
+  text-transform: uppercase;
+  letter-spacing: 1.6px;
+  font-size: 12px;
+}
+
+.search-input::placeholder {
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.search-input:focus {
+  outline: none;
+  border-color: rgba(255, 255, 255, 0.75);
 }
 
 .price-range {
@@ -489,6 +525,11 @@
   gap: 26px;
 }
 
+.register-form h2{
+  font-size: 22px;
+  margin-bottom: 0px;
+}
+
 .register-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -780,6 +821,9 @@
   .offer-grid {
     grid-template-columns: 1fr;
   }
+  .register-form h2{
+  font-size: 18px;
+}
 }
 
 @media (max-width: 767px) {
@@ -798,6 +842,11 @@
   }
 
   .filters-label {
+    font-size: 9px;
+  }
+
+  .search-input {
+    min-width: 130px;
     font-size: 9px;
   }
 
@@ -946,6 +995,10 @@
   }
 
   .select-wrap {
+    width: 100%;
+  }
+
+  .search-input {
     width: 100%;
   }
 }

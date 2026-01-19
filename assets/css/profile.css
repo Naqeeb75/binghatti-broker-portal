@@ -172,21 +172,6 @@
     flex-wrap: wrap;
 }
 
-.back-agent-btn {
-    display: none;
-    align-items: center;
-    justify-content: center;
-    min-height: 34px;
-    padding: 6px 18px;
-    border-radius: 6px;
-    border: 1px solid rgba(255, 255, 255, 0.55);
-    background: #000000;
-    color: #ffffff;
-    text-transform: uppercase;
-    letter-spacing: 0.22em;
-    font-size: 11px;
-}
-
 .add-agent-btn {
     display: none;
     align-items: center;
@@ -206,16 +191,54 @@
     display: inline-flex;
 }
 
-.profile-shell[data-active-panel="add-agent"] .back-agent-btn {
-    display: inline-flex;
-}
-
 .profile-panel {
     display: none;
 }
 
 .profile-panel.is-active {  
     display: block;
+}
+
+body.modal-open {
+    overflow: hidden;
+}
+
+.agent-modal {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 28px;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.2s ease, visibility 0.2s ease;
+    z-index: 1000;
+}
+
+.agent-modal.is-open {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+.agent-modal__overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(5, 5, 8, 0.78);
+}
+
+.agent-modal__dialog {
+    position: relative;
+    width: min(820px, 100%);
+    max-height: calc(100vh - 80px);
+    overflow-y: auto;
+    z-index: 1;
+}
+
+.agent-modal .agent-form {
+    margin-top: 0;
 }
 
 .agent-form {
@@ -227,6 +250,35 @@
     border-radius: 12px;
     background: rgba(0, 0, 0, 0.6);
     padding: 26px 30px 30px;
+    position: relative;
+}
+
+.agent-modal .agent-form-card {
+    padding-top: 48px;
+}
+
+.agent-modal__close {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    width: 34px;
+    height: 34px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    background: rgba(0, 0, 0, 0.7);
+    color: #ffffff;
+    font-size: 16px;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+.agent-modal__close:hover,
+.agent-modal__close:focus {
+    border-color: rgba(255, 255, 255, 0.9);
+    color: #ffffff;
 }
 
 .agent-form-grid {
@@ -326,7 +378,7 @@
 .agent-phone .agent-select {
     height: 100%;
     border: 0;
-    background: transparent;
+    background: #000000;
 }
 
 .agent-phone .agent-input {
@@ -412,7 +464,7 @@
 
 .agent-actions-cell {
     display: flex;
-    justify-content: center;
+    /* justify-content: center; */
 }
 
 .agent-actions {
@@ -664,7 +716,7 @@
 }
 
 .info-row--agency .info-value {
-    color: rgba(255, 255, 255, 0.65);
+    color: rgba(255, 255, 255);
 }
 
 .profile-input,
@@ -994,7 +1046,6 @@
         align-items: stretch;
     }
 
-    .back-agent-btn,
     .add-agent-btn {
         width: 100%;
     }
@@ -1145,6 +1196,25 @@
 
     .agent-form-card {
         padding: 20px;
+    }
+
+    .agent-modal {
+        padding: 16px;
+    }
+
+    .agent-modal__dialog {
+        max-height: calc(100vh - 32px);
+    }
+
+    .agent-modal .agent-form-card {
+        padding-top: 42px;
+    }
+
+    .agent-modal__close {
+        top: 10px;
+        right: 10px;
+        width: 30px;
+        height: 30px;
     }
 
     .agent-label {

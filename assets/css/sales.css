@@ -183,9 +183,15 @@
   color: #ffffff;
 }
 
+.btn-icon-line{
+  width: 20px;
+  height: 2px;
+  background: #ffffff;
+}
+
 .btn-icon--menu {
   flex-direction: column;
-  gap: 3px;
+  gap: 5px;
 }
 
 .menu-line {
@@ -271,7 +277,7 @@
 }
 
 .table-scroll .table-row {
-  border-bottom: 1px solid rgba(255, 255, 255, 0.5);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.3);
 }
 
 .table-scroll::-webkit-scrollbar {

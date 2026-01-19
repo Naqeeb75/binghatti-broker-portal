@@ -15,6 +15,10 @@
 
   <link rel="stylesheet" href="assets/css/style.css" />
   <link rel="stylesheet" href="assets/css/explore.css" />
+
+  <link rel="icon" type="image/png" sizes="32x32" href="https://binghattiweb.imgix.net/favicon.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="https://binghattiweb.imgix.net/favicon.png">
+  <meta name="msapplication-TileImage" content="https://binghattiweb.imgix.net/favicon.png">
 </head>
 
 <body class="explore-page">
@@ -83,38 +87,41 @@
   <main class="explore-content">
     <div class="explore-shell">
       <section class="explore-filters">
-        <div class="filters-left">
-          <span class="filters-label">Price Range</span>
-          <div class="price-range">
-            <input class="price-input" type="text" value="75 000" aria-label="Minimum price" />
-            <span class="price-separator">-</span>
-            <input class="price-input" type="text" value="1,975 000" aria-label="Maximum price" />
+        <div class="filters-row filters-row--top">
+          <div class="filters-left">
+            <label class="filters-label" for="propertySearch">Search</label>
+            <input class="search-input" id="propertySearch" type="search" placeholder="Search property"
+              aria-label="Search property" />
+          </div>
+          <div class="filters-right">
+            <div class="select-wrap">
+              <select class="filter-select" id="projectFilter" aria-label="Project">
+                <option value="" selected>Project</option>
+              </select>
+              <i class="fa-solid fa-angle-down" aria-hidden="true"></i>
+            </div>
+            <div class="select-wrap">
+              <select class="filter-select" id="unitTypeFilter" aria-label="Unit type">
+                <option value="" selected>Unit Type</option>
+              </select>
+              <i class="fa-solid fa-angle-down" aria-hidden="true"></i>
+            </div>
+            <div class="select-wrap">
+              <select class="filter-select" id="locationFilter" aria-label="Location">
+                <option value="" selected>Location</option>
+              </select>
+              <i class="fa-solid fa-angle-down" aria-hidden="true"></i>
+            </div>
           </div>
         </div>
-        <div class="filters-right">
-          <div class="select-wrap">
-            <select class="filter-select" id="projectFilter" aria-label="Project">
-              <option selected disabled>Project</option>
-            </select>
-            <i class="fa-solid fa-angle-down" aria-hidden="true"></i>
-          </div>
-          <div class="select-wrap">
-            <select class="filter-select" aria-label="Unit type">
-              <option selected disabled>Unit Type</option>
-              <option>Studio</option>
-              <option>One Bedroom</option>
-              <option>Two Bedrooms</option>
-            </select>
-            <i class="fa-solid fa-angle-down" aria-hidden="true"></i>
-          </div>
-          <div class="select-wrap">
-            <select class="filter-select" aria-label="Location">
-              <option selected disabled>Location</option>
-              <option>Dubai Marina</option>
-              <option>Business Bay</option>
-              <option>Downtown</option>
-            </select>
-            <i class="fa-solid fa-angle-down" aria-hidden="true"></i>
+        <div class="filters-row filters-row--bottom">
+          <div class="filters-right filters-right--price">
+            <span class="filters-label">Price Range</span>
+            <div class="price-range">
+              <input class="price-input" id="minPrice" type="text" value="75 000" aria-label="Minimum price" />
+              <span class="price-separator">-</span>
+              <input class="price-input" id="maxPrice" type="text" value="1,975 000" aria-label="Maximum price" />
+            </div>
           </div>
         </div>
       </section>
@@ -185,6 +192,7 @@
       <div class="register-shell">
         <div class="register-panel">
           <form class="register-form" novalidate>
+            <h2>Register New Lead</h2>
             <div class="register-grid">
               <div class="register-field">
                 <label class="register-label" for="registerFirstName">First Name*</label>
@@ -220,10 +228,7 @@
                 <div class="phone-field">
                   <div class="select-wrap">
                     <select class="register-control register-select phone-code" id="registerPrimaryCode" required>
-                      <option selected disabled></option>
-                      <option>+971</option>
-                      <option>+91</option>
-                      <option>+44</option>
+                      <option value="" selected disabled>Code</option>
                     </select>
                     <i class="fa-solid fa-angle-down" aria-hidden="true"></i>
                   </div>
@@ -237,10 +242,7 @@
                 <div class="phone-field">
                   <div class="select-wrap">
                     <select class="register-control register-select phone-code" id="registerSecondaryCode">
-                      <option selected disabled></option>
-                      <option>+971</option>
-                      <option>+91</option>
-                      <option>+44</option>
+                      <option value="" selected disabled>Code</option>
                     </select>
                     <i class="fa-solid fa-angle-down" aria-hidden="true"></i>
                   </div>
@@ -253,9 +255,6 @@
                 <div class="select-wrap">
                   <select class="register-control register-select" id="registerNationality" required>
                     <option value="" selected disabled>Select</option>
-                    <option>Emirati</option>
-                    <option>Indian</option>
-                    <option>British</option>
                   </select>
                   <i class="fa-solid fa-angle-down" aria-hidden="true"></i>
                 </div>
@@ -285,6 +284,14 @@
     (async () => {
       const grid = document.querySelector("#propertyGrid");
       const projectFilter = document.querySelector("#projectFilter");
+      const unitTypeFilter = document.querySelector("#unitTypeFilter");
+      const locationFilter = document.querySelector("#locationFilter");
+      const propertySearchInput = document.querySelector("#propertySearch");
+      const minPriceInput = document.querySelector("#minPrice");
+      const maxPriceInput = document.querySelector("#maxPrice");
+      const nationalitySelect = document.querySelector("#registerNationality");
+      const primaryCodeSelect = document.querySelector("#registerPrimaryCode");
+      const secondaryCodeSelect = document.querySelector("#registerSecondaryCode");
       const exploreShell = document.querySelector(".explore-shell");
       const offerSection = document.querySelector(".offer-section");
       const offerProjectInput = document.querySelector("#offerProject");
@@ -306,6 +313,15 @@
 
       const toNumber = (value) => {
         const numeric = Number(value);
+        return Number.isFinite(numeric) ? numeric : null;
+      };
+
+      const parsePriceInput = (value) => {
+        const cleaned = String(value || "").replace(/[^\d]/g, "");
+        if (!cleaned) {
+          return null;
+        }
+        const numeric = Number(cleaned);
         return Number.isFinite(numeric) ? numeric : null;
       };
 
@@ -386,6 +402,7 @@
           }
           const projectName = project.ProjectName || "";
           const projectId = project.ProjectID;
+          const projectLocation = project.Community || "";
           const projectImage = getProjectImage(project);
           const units = Array.isArray(project.Units) ? project.Units : [];
           units.forEach((unit) => {
@@ -406,7 +423,9 @@
               projectId,
               unitTypeId,
               type: unitTypeName,
+              location: projectLocation,
               price: formatPrice(unit.StartingPrice),
+              priceValue: toNumber(unit.StartingPrice),
               size: formatArea(unit.StartingArea),
               units: formatUnits(unit.UnitCount),
               image: projectImage,
@@ -461,35 +480,129 @@
         return `${brand.toUpperCase()} <span>${highlight.toUpperCase()}</span>`;
       };
 
-      if (projectFilter) {
-        const uniqueProjects = Array.from(
-          new Set(properties.map((item) => item.project))
-        );
-        uniqueProjects.forEach((project) => {
-          const option = document.createElement("option");
-          option.textContent = project;
-          projectFilter.appendChild(option);
-        });
-      }
+      const normalizeValue = (value) => String(value || "").trim().toLowerCase();
 
-      const setView = (view) => {
-        const showExplore = view === "explore";
-        const showOffer = view === "offer";
-        const showRegister = view === "register";
-        if (exploreShell) {
-          exploreShell.classList.toggle("is-hidden", !showExplore);
+      const setSelectOptions = (select, placeholder, options) => {
+        if (!select) {
+          return;
         }
-        if (offerSection) {
-          offerSection.classList.toggle("is-hidden", !showOffer);
+        select.innerHTML = "";
+        const placeholderOption = document.createElement("option");
+        placeholderOption.value = "";
+        placeholderOption.textContent = placeholder;
+        placeholderOption.selected = true;
+        select.appendChild(placeholderOption);
+        options.forEach((optionValue) => {
+          if (!optionValue) {
+            return;
+          }
+          const option = document.createElement("option");
+          option.value = optionValue;
+          option.textContent = optionValue;
+          select.appendChild(option);
+        });
+      };
+
+      const setDefaultCode = (select, code) => {
+        if (!select) {
+          return;
         }
-        if (registerSection) {
-          registerSection.classList.toggle("is-hidden", !showRegister);
+        const hasOption = Array.from(select.options).some(
+          (option) => option.value === code
+        );
+        if (hasOption) {
+          select.value = code;
         }
       };
 
-      grid.innerHTML = properties
-        .map((item) => {
-          return `
+      let countryDataPromise;
+      const fetchCountryData = async () => {
+        if (!countryDataPromise) {
+          countryDataPromise = (async () => {
+            try {
+              const response = await fetch(
+                "https://restcountries.com/v3.1/all?fields=demonyms,idd,name",
+                { cache: "no-store" }
+              );
+              if (!response.ok) {
+                return null;
+              }
+              const data = await response.json();
+              return Array.isArray(data) ? data : null;
+            } catch (error) {
+              return null;
+            }
+          })();
+        }
+        return countryDataPromise;
+      };
+
+      const loadNationalities = async () => {
+        const fallback = ["Emirati", "Indian", "British"];
+        const data = await fetchCountryData();
+        if (!data) {
+          return fallback;
+        }
+        const nationalities = Array.from(
+          new Set(
+            data
+              .map((country) => {
+                const demonyms = country && country.demonyms;
+                const english = demonyms && demonyms.eng;
+                return english ? english.m || english.f : "";
+              })
+              .filter((value) => value)
+          )
+        ).sort((a, b) => a.localeCompare(b));
+        return nationalities.length ? nationalities : fallback;
+      };
+
+      const loadPhoneCodes = async () => {
+        const fallback = ["+971", "+91", "+44"];
+        const data = await fetchCountryData();
+        if (!data) {
+          return fallback;
+        }
+        const codes = new Set();
+        data.forEach((country) => {
+          const idd = country && country.idd;
+          if (!idd || !idd.root) {
+            return;
+          }
+          const root = idd.root;
+          const suffixes = Array.isArray(idd.suffixes) ? idd.suffixes : [];
+          if (!suffixes.length) {
+            codes.add(root);
+            return;
+          }
+          suffixes.forEach((suffix) => {
+            if (suffix) {
+              codes.add(`${root}${suffix}`);
+            }
+          });
+        });
+        const sortedCodes = Array.from(codes).sort((a, b) => {
+          const aNum = parseInt(a.replace(/\D/g, ""), 10);
+          const bNum = parseInt(b.replace(/\D/g, ""), 10);
+          if (Number.isFinite(aNum) && Number.isFinite(bNum) && aNum !== bNum) {
+            return aNum - bNum;
+          }
+          return a.localeCompare(b);
+        });
+        return sortedCodes.length ? sortedCodes : fallback;
+      };
+
+      const renderProperties = (items) => {
+        if (!grid) {
+          return;
+        }
+        if (!items.length) {
+          grid.innerHTML = "<p>No properties found.</p>";
+          return;
+        }
+        grid.innerHTML = items
+          .map((item) => {
+            return `
             <article class="property-card">
               <div class="property-media">
                 <img src="${item.image}" alt="${item.project}"
@@ -533,8 +646,120 @@
               </div>
             </article>
           `;
-        })
-        .join("");
+          })
+          .join("");
+      };
+
+      const applyFilters = () => {
+        const searchTerm = normalizeValue(propertySearchInput ? propertySearchInput.value : "");
+        const selectedProject = normalizeValue(projectFilter ? projectFilter.value : "");
+        const selectedUnitType = normalizeValue(unitTypeFilter ? unitTypeFilter.value : "");
+        const selectedLocation = normalizeValue(locationFilter ? locationFilter.value : "");
+        let minPrice = parsePriceInput(minPriceInput ? minPriceInput.value : "");
+        let maxPrice = parsePriceInput(maxPriceInput ? maxPriceInput.value : "");
+        if (minPrice !== null && maxPrice !== null && minPrice > maxPrice) {
+          const temp = minPrice;
+          minPrice = maxPrice;
+          maxPrice = temp;
+        }
+        const hasPriceFilter = minPrice !== null || maxPrice !== null;
+
+        const filtered = properties.filter((item) => {
+          if (searchTerm && !normalizeValue(item.project).includes(searchTerm)) {
+            return false;
+          }
+          if (selectedProject && normalizeValue(item.project) !== selectedProject) {
+            return false;
+          }
+          if (selectedUnitType && normalizeValue(item.type) !== selectedUnitType) {
+            return false;
+          }
+          if (selectedLocation && normalizeValue(item.location) !== selectedLocation) {
+            return false;
+          }
+          if (hasPriceFilter) {
+            if (item.priceValue === null) {
+              return false;
+            }
+            if (minPrice !== null && item.priceValue < minPrice) {
+              return false;
+            }
+            if (maxPrice !== null && item.priceValue > maxPrice) {
+              return false;
+            }
+          }
+          return true;
+        });
+
+        renderProperties(filtered);
+      };
+
+      const uniqueProjects = Array.from(
+        new Set(properties.map((item) => item.project))
+      )
+        .filter(Boolean)
+        .sort((a, b) => a.localeCompare(b));
+      const uniqueUnitTypes = Array.from(
+        new Set(properties.map((item) => item.type))
+      )
+        .filter(Boolean)
+        .sort((a, b) => a.localeCompare(b));
+      const uniqueLocations = Array.from(
+        new Set(properties.map((item) => item.location))
+      )
+        .filter(Boolean)
+        .sort((a, b) => a.localeCompare(b));
+
+      setSelectOptions(projectFilter, "Project", uniqueProjects);
+      setSelectOptions(unitTypeFilter, "Unit Type", uniqueUnitTypes);
+      setSelectOptions(locationFilter, "Location", uniqueLocations);
+      if (nationalitySelect) {
+        const nationalities = await loadNationalities();
+        setSelectOptions(nationalitySelect, "Select", nationalities);
+      }
+      if (primaryCodeSelect || secondaryCodeSelect) {
+        const phoneCodes = await loadPhoneCodes();
+        setSelectOptions(primaryCodeSelect, "Code", phoneCodes);
+        setSelectOptions(secondaryCodeSelect, "Code", phoneCodes);
+        setDefaultCode(primaryCodeSelect, "+971");
+        setDefaultCode(secondaryCodeSelect, "+971");
+      }
+
+      const setView = (view) => {
+        const showExplore = view === "explore";
+        const showOffer = view === "offer";
+        const showRegister = view === "register";
+        if (exploreShell) {
+          exploreShell.classList.toggle("is-hidden", !showExplore);
+        }
+        if (offerSection) {
+          offerSection.classList.toggle("is-hidden", !showOffer);
+        }
+        if (registerSection) {
+          registerSection.classList.toggle("is-hidden", !showRegister);
+        }
+      };
+
+      if (projectFilter) {
+        projectFilter.addEventListener("change", applyFilters);
+      }
+      if (unitTypeFilter) {
+        unitTypeFilter.addEventListener("change", applyFilters);
+      }
+      if (locationFilter) {
+        locationFilter.addEventListener("change", applyFilters);
+      }
+      if (propertySearchInput) {
+        propertySearchInput.addEventListener("input", applyFilters);
+      }
+      if (minPriceInput) {
+        minPriceInput.addEventListener("input", applyFilters);
+      }
+      if (maxPriceInput) {
+        maxPriceInput.addEventListener("input", applyFilters);
+      }
+
+      applyFilters();
 
       grid.addEventListener("click", (event) => {
         const viewTrigger = event.target.closest("[data-action='view-property']");
