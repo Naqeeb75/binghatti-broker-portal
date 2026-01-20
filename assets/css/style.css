@@ -43,6 +43,63 @@ body {
     letter-spacing: 0.04em;
 }
 
+.portal-nav .dropdown-menu {
+    background: #050505;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 8px;
+    padding: 8px 0;
+    margin-top: 0;
+    min-width: 220px;
+    box-shadow: 0 12px 26px rgba(0, 0, 0, 0.45);
+}
+
+.portal-nav .dropdown-item {
+    color: rgba(255, 255, 255, 0.72);
+    font-size: 11px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    padding: 8px 18px;
+}
+
+.portal-nav .dropdown-item:hover,
+.portal-nav .dropdown-item:focus {
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.portal-nav .dropdown-item.active,
+.portal-nav .dropdown-item:active {
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.16);
+}
+
+@media (min-width: 1400px) and (hover: hover) and (pointer: fine) {
+    .portal-nav .nav-item.dropdown:hover > .dropdown-menu {
+        display: block;
+    }
+
+    .portal-nav .nav-item.dropdown:hover > .dropdown-toggle {
+        color: #ffffff;
+    }
+}
+
+@media (max-width: 1399.98px) {
+    .portal-nav .dropdown-menu {
+        min-width: 0;
+        width: 100%;
+    }
+
+    .portal-nav .dropdown-item {
+        font-size: 12px;
+        letter-spacing: 0.18em;
+        padding: 6px 18px;
+    }
+    .portal-nav .dropdown-menu{
+        border: none;
+    }
+}
+
+
 /* Login Page Styles start */
 .login-page {
   background: #000000;
