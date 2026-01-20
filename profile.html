@@ -11,6 +11,10 @@
 
   <link rel="stylesheet" href="assets/css/style.css" />
   <link rel="stylesheet" href="assets/css/profile.css" />
+
+  <link rel="icon" type="image/png" sizes="32x32" href="https://binghattiweb.imgix.net/favicon.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="https://binghattiweb.imgix.net/favicon.png">
+  <meta name="msapplication-TileImage" content="https://binghattiweb.imgix.net/favicon.png">
 </head>
 
 <body class="profile-page">
@@ -86,7 +90,6 @@
             aria-controls="agentsPanel">Manage Agents</button>
         </section>
         <div class="profile-actions">
-          <button class="back-agent-btn" type="button">Back</button>
           <button class="add-agent-btn" type="button">Add Agent</button>
         </div>
       </div>
@@ -99,7 +102,7 @@
             <span>Update Company<br>Image / Logo</span>
           </div>
           <div class="sidebar-actions">
-            <button class="profile-action" type="button">Reset Password</button>
+            <button class="profile-action" type="button">Reset My Password</button>
             <button class="profile-action" type="button">Log Out</button>
           </div>
         </aside>
@@ -141,7 +144,7 @@
                     <span class="info-value">12345679</span>
                   </div>
                   <div class="info-pair">
-                    <span class="info-label">Phone No.</span>
+                    <span class="info-label">Phone</span>
                     <span class="info-value">+9710000000</span>
                   </div>
                   <div class="info-pair">
@@ -259,9 +262,6 @@
               <div class="doc-field">
                 <span class="doc-label">Trade License</span>
                 <div class="d-flex align-items-center gap-2">
-                  <div class="doc-icon">
-                    <img src="assets/images/doc-icon.png" alt="document icon">
-                  </div>
                   <label class="upload-field">
                     <span class="upload-left">
                       <span class="upload-text">Upload New Document</span>
@@ -295,9 +295,6 @@
               <div class="doc-field">
                 <span class="doc-label">Vat Certificate</span>
                 <div class="d-flex align-items-center gap-2">
-                  <div class="doc-icon">
-                    <img src="assets/images/doc-icon.png" alt="document icon">
-                  </div>
                   <label class="upload-field">
                     <span class="upload-left">
                       <span class="upload-text">Upload New Document</span>
@@ -384,7 +381,7 @@
       <div class="profile-panel profile-panel--agents" data-panel="agents" id="agentsPanel" aria-hidden="true">
         <section class="agents-table">
           <div class="table-frame">
-            <div class="table-grid table-grid--agents">
+            <div class="table-grid table-grid--agents table-striped">
               <div class="table-row table-header">
                 <span>First Name</span>
                 <span>Last Name</span>
@@ -423,12 +420,6 @@
                           <img src="assets/images/avtar-icon.png" alt="activate icon">
                         </div>
                         <span>Activate/<br>Deactivate</span>
-                      </button>
-                      <button class="agent-action" type="button" aria-label="Reset password">
-                        <div class="icons">
-                          <img src="assets/images/reset-icon.png" alt="reset password icon">
-                        </div>
-                        <span>Reset<br>Password</span>
                       </button>
                     </div>
                   </span>
@@ -509,70 +500,74 @@
         </section>
       </div>
 
-      <div class="profile-panel profile-panel--add-agent" data-panel="add-agent" id="addAgentPanel"
-        aria-hidden="true">
-        <section class="agent-form">
-          <div class="agent-form-card">
-            <form class="agent-form-grid" id="agentForm" novalidate>
-              <div class="agent-name-row">
+      <div class="agent-modal" id="agentModal" aria-hidden="true">
+        <div class="agent-modal__overlay" data-agent-close></div>
+        <div class="agent-modal__dialog" role="dialog" aria-modal="true" aria-label="Add agent">
+          <section class="agent-form">
+            <div class="agent-form-card">
+              <button class="agent-modal__close" type="button" data-agent-close
+                aria-label="Close add agent form">x</button>
+              <form class="agent-form-grid" id="agentForm" novalidate>
+                <div class="agent-name-row">
+                  <div class="agent-field">
+                    <label class="agent-label" for="agentTitle">Title</label>
+                    <div class="agent-select-wrap">
+                      <select class="agent-select" id="agentTitle" required>
+                        <option value="" selected disabled>Title</option>
+                        <option>Mr.</option>
+                        <option>Mrs.</option>
+                        <option>Ms.</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div class="agent-field">
+                    <label class="agent-label" for="agentFirstName">First Name</label>
+                    <input class="agent-input" id="agentFirstName" type="text" placeholder="Subodh" required>
+                  </div>
+                </div>
                 <div class="agent-field">
-                  <label class="agent-label" for="agentTitle">Title</label>
+                  <label class="agent-label" for="agentLastName">Last Name</label>
+                  <input class="agent-input" id="agentLastName" type="text" placeholder="Kumar" required>
+                </div>
+                <div class="agent-field">
+                  <label class="agent-label" for="agentPhone">Phone No</label>
+                  <div class="agent-phone">
+                    <div class="agent-select-wrap">
+                      <select class="agent-select" id="agentPhoneCode" required>
+                        <option value="+971">+971</option>
+                        <option value="+966">+966</option>
+                        <option value="+974">+974</option>
+                        <option value="+965">+965</option>
+                      </select>
+                    </div>
+                    <input class="agent-input" id="agentPhone" type="tel" placeholder="056 00 00 00" required>
+                  </div>
+                </div>
+                <div class="agent-field">
+                  <label class="agent-label" for="agentEmail">Email</label>
+                  <input class="agent-input" id="agentEmail" type="email" placeholder="123@gmail.com" required>
+                </div>
+                <div class="agent-field">
+                  <label class="agent-label" for="agentRole">Role</label>
                   <div class="agent-select-wrap">
-                    <select class="agent-select" id="agentTitle" required>
-                      <option value="" selected disabled>Title</option>
-                      <option>Mr.</option>
-                      <option>Mrs.</option>
-                      <option>Ms.</option>
+                    <select class="agent-select" id="agentRole" required>
+                      <option value="" selected disabled>Select Role</option>
+                      <option>Admin</option>
+                      <option>Agent</option>
                     </select>
                   </div>
                 </div>
                 <div class="agent-field">
-                  <label class="agent-label" for="agentFirstName">First Name</label>
-                  <input class="agent-input" id="agentFirstName" type="text" placeholder="Subodh" required>
+                  <label class="agent-label" for="agentId">Agent Id</label>
+                  <input class="agent-input" id="agentId" type="text" placeholder="12345" required>
                 </div>
-              </div>
-              <div class="agent-field">
-                <label class="agent-label" for="agentLastName">Last Name</label>
-                <input class="agent-input" id="agentLastName" type="text" placeholder="Kumar" required>
-              </div>
-              <div class="agent-field">
-                <label class="agent-label" for="agentPhone">Phone No</label>
-                <div class="agent-phone">
-                  <div class="agent-select-wrap">
-                    <select class="agent-select" id="agentPhoneCode" required>
-                      <option value="+971">+971</option>
-                      <option value="+966">+966</option>
-                      <option value="+974">+974</option>
-                      <option value="+965">+965</option>
-                    </select>
-                  </div>
-                  <input class="agent-input" id="agentPhone" type="tel" placeholder="056 00 00 00" required>
+                <div class="agent-actions-row">
+                  <button class="agent-submit" type="submit">Add</button>
                 </div>
-              </div>
-              <div class="agent-field">
-                <label class="agent-label" for="agentEmail">Email</label>
-                <input class="agent-input" id="agentEmail" type="email" placeholder="123@gmail.com" required>
-              </div>
-              <div class="agent-field">
-                <label class="agent-label" for="agentRole">Role</label>
-                <div class="agent-select-wrap">
-                  <select class="agent-select" id="agentRole" required>
-                    <option value="" selected disabled>Select Role</option>
-                    <option>Admin</option>
-                    <option>Agent</option>
-                  </select>
-                </div>
-              </div>
-              <div class="agent-field">
-                <label class="agent-label" for="agentId">Agent Id</label>
-                <input class="agent-input" id="agentId" type="text" placeholder="12345" required>
-              </div>
-              <div class="agent-actions-row">
-                <button class="agent-submit" type="submit">Add</button>
-              </div>
-            </form>
-          </div>
-        </section>
+              </form>
+            </div>
+          </section>
+        </div>
       </div>
     </div>
   </main>
@@ -661,17 +656,12 @@
     const tabButtons = document.querySelectorAll(".profile-tabs .pill-btn");
     const panels = document.querySelectorAll(".profile-panel");
     const addAgentButton = document.querySelector(".add-agent-btn");
-    const backAgentButton = document.querySelector(".back-agent-btn");
+    const agentModal = document.getElementById("agentModal");
+    const agentModalCloseButtons = agentModal ? agentModal.querySelectorAll("[data-agent-close]") : [];
+    const agentTitleField = document.getElementById("agentTitle");
     const agentForm = document.getElementById("agentForm");
     const agentsTableBody = document.getElementById("agentsTableBody");
     const agentActionsTemplate = document.querySelector(".agents-table .agent-actions");
-
-    const getActiveTab = (panelName) => {
-      if (panelName === "add-agent") {
-        return "agents";
-      }
-      return panelName;
-    };
 
     const setActivePanel = (panelName) => {
       if (!panelName) {
@@ -686,7 +676,7 @@
         panel.setAttribute("aria-hidden", String(!isActive));
       });
       tabButtons.forEach((button) => {
-        const isActive = button.dataset.panelTarget === getActiveTab(panelName);
+        const isActive = button.dataset.panelTarget === panelName;
         button.classList.toggle("pill-btn--active", isActive);
         button.setAttribute("aria-pressed", String(isActive));
       });
@@ -724,15 +714,29 @@
       return row;
     };
 
+    const setAgentModalOpen = (isOpen) => {
+      if (!agentModal) {
+        return;
+      }
+      agentModal.classList.toggle("is-open", isOpen);
+      agentModal.setAttribute("aria-hidden", String(!isOpen));
+      document.body.classList.toggle("modal-open", isOpen);
+      if (isOpen && agentTitleField) {
+        agentTitleField.focus();
+      }
+    };
+
     if (addAgentButton) {
       addAgentButton.addEventListener("click", () => {
-        setActivePanel("add-agent");
+        setAgentModalOpen(true);
       });
     }
 
-    if (backAgentButton) {
-      backAgentButton.addEventListener("click", () => {
-        setActivePanel("agents");
+    if (agentModalCloseButtons.length) {
+      agentModalCloseButtons.forEach((button) => {
+        button.addEventListener("click", () => {
+          setAgentModalOpen(false);
+        });
       });
     }
 
@@ -760,9 +764,15 @@
           agentsTableBody.appendChild(newRow);
         }
         agentForm.reset();
-        setActivePanel("agents");
+        setAgentModalOpen(false);
       });
     }
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && agentModal && agentModal.classList.contains("is-open")) {
+        setAgentModalOpen(false);
+      }
+    });
   </script>
 </body>
 

@@ -793,6 +793,18 @@ body {
     width: 100%;
 }
 
+.table-striped > tbody > tr:nth-of-type(odd),
+.table-striped .table-scroll .table-row:nth-child(odd),
+.admin-table.table-striped .admin-table-body .admin-table-row:nth-child(odd) {
+    background-color: #000000;
+}
+
+.table-striped > tbody > tr:nth-of-type(even),
+.table-striped .table-scroll .table-row:nth-child(even),
+.admin-table.table-striped .admin-table-body .admin-table-row:nth-child(even) {
+    background-color: #1c1c1c;
+}
+
 .admin-table-row {
     display: grid;
     grid-template-columns: 90px 1.4fr 2fr 1.4fr 1fr 0.9fr 1fr 1.1fr 90px;
