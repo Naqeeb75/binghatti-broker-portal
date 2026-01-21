@@ -245,8 +245,9 @@
                                                     Date</label>
                                                 <div class="date-field">
                                                     <input type="text" class="form-control date-display"
-                                                        id="licenseIssueDate" placeholder="DD.MM.YYYY" readonly
-                                                        pattern="\d{2}\.\d{2}\.\d{4}" data-step-two="agency">
+                                                        id="licenseIssueDate" placeholder="DD MMM YYYY" readonly
+                                                        pattern="\d{2}\s(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\s\d{4}"
+                                                        data-step-two="agency">
                                                     <input type="date" class="date-input" aria-hidden="true"
                                                         tabindex="-1">
                                                     <button type="button" class="calendar-btn"
@@ -254,7 +255,7 @@
                                                         <i class="fa-regular fa-calendar" aria-hidden="true"></i>
                                                     </button>
                                                 </div>
-                                                <div class="invalid-feedback">Please select a valid date (DD.MM.YYYY).
+                                                <div class="invalid-feedback">Please select a valid date (DD MMM YYYY).
                                                 </div>
                                             </div>
                                             <div>
@@ -262,8 +263,9 @@
                                                     Date</label>
                                                 <div class="date-field">
                                                     <input type="text" class="form-control date-display"
-                                                        id="licenseExpiryDate" placeholder="DD.MM.YYYY" readonly
-                                                        pattern="\d{2}\.\d{2}\.\d{4}" data-step-two="agency">
+                                                        id="licenseExpiryDate" placeholder="DD MMM YYYY" readonly
+                                                        pattern="\d{2}\s(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\s\d{4}"
+                                                        data-step-two="agency">
                                                     <input type="date" class="date-input" aria-hidden="true"
                                                         tabindex="-1">
                                                     <button type="button" class="calendar-btn"
@@ -271,7 +273,7 @@
                                                         <i class="fa-regular fa-calendar" aria-hidden="true"></i>
                                                     </button>
                                                 </div>
-                                                <div class="invalid-feedback">Please select a valid date (DD.MM.YYYY).
+                                                <div class="invalid-feedback">Please select a valid date (DD MMM YYYY).
                                                 </div>
                                             </div>
                                             <div>
@@ -339,28 +341,30 @@
                                                 Date</label>
                                             <div class="date-field">
                                                 <input type="text" class="form-control date-display"
-                                                    id="passportIssueDate" placeholder="DD.MM.YYYY" readonly
-                                                    pattern="\d{2}\.\d{2}\.\d{4}" data-step-two="individual">
+                                                    id="passportIssueDate" placeholder="DD MMM YYYY" readonly
+                                                    pattern="\d{2}\s(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\s\d{4}"
+                                                    data-step-two="individual">
                                                 <input type="date" class="date-input" aria-hidden="true" tabindex="-1">
                                                 <button type="button" class="calendar-btn" aria-label="Open calendar">
                                                     <i class="fa-regular fa-calendar" aria-hidden="true"></i>
                                                 </button>
                                             </div>
-                                            <div class="invalid-feedback">Please select a valid date (DD.MM.YYYY).</div>
+                                            <div class="invalid-feedback">Please select a valid date (DD MMM YYYY).</div>
                                         </div>
                                         <div>
                                             <label class="form-label" for="passportExpiryDate">Passport Expiry
                                                 Date</label>
                                             <div class="date-field">
                                                 <input type="text" class="form-control date-display"
-                                                    id="passportExpiryDate" placeholder="DD.MM.YYYY" readonly
-                                                    pattern="\d{2}\.\d{2}\.\d{4}" data-step-two="individual">
+                                                    id="passportExpiryDate" placeholder="DD MMM YYYY" readonly
+                                                    pattern="\d{2}\s(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\s\d{4}"
+                                                    data-step-two="individual">
                                                 <input type="date" class="date-input" aria-hidden="true" tabindex="-1">
                                                 <button type="button" class="calendar-btn" aria-label="Open calendar">
                                                     <i class="fa-regular fa-calendar" aria-hidden="true"></i>
                                                 </button>
                                             </div>
-                                            <div class="invalid-feedback">Please select a valid date (DD.MM.YYYY).</div>
+                                            <div class="invalid-feedback">Please select a valid date (DD MMM YYYY).</div>
                                         </div>
                                         <div>
                                             <label class="form-label" for="eidNumber">Eid Number</label>
@@ -372,14 +376,15 @@
                                             <label class="form-label" for="eidExpiryDate">Eid Expiry Date</label>
                                             <div class="date-field">
                                                 <input type="text" class="form-control date-display" id="eidExpiryDate"
-                                                    placeholder="DD.MM.YYYY" readonly pattern="\d{2}\.\d{2}\.\d{4}"
+                                                    placeholder="DD MMM YYYY" readonly
+                                                    pattern="\d{2}\s(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\s\d{4}"
                                                     data-step-two="individual">
                                                 <input type="date" class="date-input" aria-hidden="true" tabindex="-1">
                                                 <button type="button" class="calendar-btn" aria-label="Open calendar">
                                                     <i class="fa-regular fa-calendar" aria-hidden="true"></i>
                                                 </button>
                                             </div>
-                                            <div class="invalid-feedback">Please select a valid date (DD.MM.YYYY).</div>
+                                            <div class="invalid-feedback">Please select a valid date (DD MMM YYYY).</div>
                                         </div>
                                         <div aria-hidden="true"></div>
                                     </div>
@@ -735,6 +740,21 @@
         let activeMainPanel = "partner";
         const dateFields = document.querySelectorAll(".date-field");
 
+        const monthNames = [
+            "Jan",
+            "Feb",
+            "Mar",
+            "Apr",
+            "May",
+            "Jun",
+            "Jul",
+            "Aug",
+            "Sep",
+            "Oct",
+            "Nov",
+            "Dec"
+        ];
+
         const formatDateShort = (value) => {
             if (!value) {
                 return "";
@@ -747,7 +767,11 @@
             if (!year || !month || !day) {
                 return "";
             }
-            return `${day}.${month}.${year}`;
+            const monthIndex = Number.parseInt(month, 10) - 1;
+            if (Number.isNaN(monthIndex) || monthIndex < 0 || monthIndex >= monthNames.length) {
+                return "";
+            }
+            return `${day} ${monthNames[monthIndex]} ${year}`;
         };
 
         const requiredMap = {
