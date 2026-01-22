@@ -150,6 +150,10 @@
   border-bottom-left-radius: 0;
 }
 
+.middle-btn{
+  border-radius: 0px;
+}
+
 .action-btn {
   min-height: 34px;
   padding: 9px 20px;

@@ -142,6 +142,10 @@
 }
 
 .opp-btn{
+    border-radius: 0px;
+}
+
+.sent-offers-btn{
     border-top-left-radius: 0px;
     border-bottom-left-radius: 0px;
 }

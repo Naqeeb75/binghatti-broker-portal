@@ -35,9 +35,9 @@
             <li class="nav-item">
               <a class="nav-link" href="home.html">Home</a>
             </li>
-            <li class="nav-item">
+            <!-- <li class="nav-item">
               <a class="nav-link" href="dashboard.html">Dashboard</a>
-            </li>
+            </li> -->
             <li class="nav-item">
               <a class="nav-link" href="explore.html">Explore Availability</a>
             </li>
@@ -111,7 +111,8 @@
             <span>Update Company<br>Image / Logo</span>
           </div>
           <div class="sidebar-actions">
-            <button class="profile-action" type="button">Reset My Password</button>
+            <button class="profile-action" type="button" data-profile-edit>Update Profile</button>
+            <button class="profile-action" type="button" data-reset-password>Reset My Password</button>
             <button class="profile-action" type="button">Log Out</button>
           </div>
         </aside>
@@ -126,57 +127,58 @@
                 <div class="info-cell">
                   <div class="info-pair">
                     <span class="info-label">Agency Name</span>
-                    <span class="info-value">Agency Name</span>
+                    <span class="info-value" data-profile-value="agencyName">Agency Name</span>
                   </div>
                   <div class="info-pair">
                     <span class="info-label">Email</span>
-                    <span class="info-value">Mohammed.Ali@gmail.com</span>
+                    <span class="info-value" data-profile-value="agencyEmail">Mohammed.Ali@gmail.com</span>
                   </div>
                   <div class="info-pair">
                     <span class="info-label">City</span>
-                    <span class="info-value">Dubai</span>
+                    <span class="info-value" data-profile-value="agencyCity">Dubai</span>
                   </div>
                   <div class="info-pair">
-                    <span class="info-label" style="color: #fff;">Agency Category</span>
-                    <div class="select-wrap">
+                    <span class="info-label">Agency Category</span>
+                    <span class="info-value" data-profile-value="agencyCategory">Rera Certified Agency</span>
+                    <!-- <div class="select-wrap">
                       <select class="profile-select" aria-label="Agency category">
                         <option selected>Select Category</option>
                         <option>Rera Certified Agency</option>
                         <option>Other Agency</option>
                       </select>
-                    </div>
+                    </div> -->
                   </div>
                 </div>
                 <div class="info-cell">
                   <div class="info-pair">
                     <span class="info-label">Trade License Number</span>
-                    <span class="info-value">12345679</span>
+                    <span class="info-value" data-profile-value="agencyTradeLicenseNumber">12345679</span>
                   </div>
                   <div class="info-pair">
                     <span class="info-label">Phone</span>
-                    <span class="info-value">+9710000000</span>
+                    <span class="info-value" data-profile-value="agencyPhone">+9710000000</span>
                   </div>
                   <div class="info-pair">
                     <span class="info-label">Country</span>
-                    <span class="info-value">UAE</span>
+                    <span class="info-value" data-profile-value="agencyCountry">UAE</span>
                   </div>
                   <div class="info-pair">
-                    <span class="info-label" style="color: #fff;">Website</span>
-                    <input class="profile-input" type="text" value="agencyname.com">
+                    <span class="info-label">Website</span>
+                    <span class="info-value" data-profile-value="agencyWebsite">www.agency.com</span>
                   </div>
                 </div>
                 <div class="info-cell">
                   <div class="info-pair">
                     <span class="info-label">Trade License Expiry Date</span>
-                    <span class="info-value">DD.MM.YYYY</span>
+                    <span class="info-value" data-profile-value="agencyTradeLicenseExpiry">DD.MM.YYYY</span>
                   </div>
                   <div class="info-pair">
                     <span class="info-label">Address</span>
-                    <span class="info-value">Dubai</span>
+                    <span class="info-value" data-profile-value="agencyAddress">Dubai</span>
                   </div>
                   <div class="info-pair">
                     <span class="info-label">P.O.Box</span>
-                    <span class="info-value">0000</span>
+                    <span class="info-value" data-profile-value="agencyPoBox">0000</span>
                   </div>
                 </div>
               </div>
@@ -186,34 +188,34 @@
           <section class="profile-section">
             <div class="section-header section-header--action">
               <h2 class="section-title">Admin Information</h2>
-              <button class="section-action" type="button" aria-label="Edit admin information">
+              <!-- <button class="section-action" type="button" aria-label="Edit admin information">
                 <img src="assets/images/edit-logo.png" alt="edit icon">
-              </button>
+              </button> -->
             </div>
             <div class="info-card info-card--admin">
               <div class="info-row info-row--admin">
                 <div class="info-cell">
                   <div class="info-pair">
                     <span class="info-label">Admin First Name</span>
-                    <span class="info-value">Subodh</span>
+                    <span class="info-value" data-profile-value="adminFirstName">Subodh</span>
                   </div>
                 </div>
                 <div class="info-cell">
                   <div class="info-pair">
                     <span class="info-label">Admin Last Name</span>
-                    <span class="info-value">Kumar</span>
+                    <span class="info-value" data-profile-value="adminLastName">Kumar</span>
                   </div>
                 </div>
                 <div class="info-cell">
                   <div class="info-pair">
                     <span class="info-label">Phone</span>
-                    <span class="info-value">1234567</span>
+                    <span class="info-value" data-profile-value="adminPhone">1234567</span>
                   </div>
                 </div>
                 <div class="info-cell">
                   <div class="info-pair">
                     <span class="info-label">Email</span>
-                    <span class="info-value">Kumar@gmail.com</span>
+                    <span class="info-value" data-profile-value="adminEmail">Kumar@gmail.com</span>
                   </div>
                 </div>
               </div>
@@ -235,31 +237,31 @@
                 <div class="info-cell">
                   <div class="info-pair">
                     <span class="info-label">Account Name</span>
-                    <span class="info-value">Agency Name</span>
+                    <span class="info-value" data-profile-value="bankAccountName">Agency Name</span>
                   </div>
                   <div class="info-pair">
                     <span class="info-label">Swift Code</span>
-                    <span class="info-value">Mohammed.Ali@gmail.com</span>
+                    <span class="info-value" data-profile-value="bankSwiftCode">Mohammed.Ali@gmail.com</span>
                   </div>
                 </div>
                 <div class="info-cell">
                   <div class="info-pair">
                     <span class="info-label">Account Number</span>
-                    <span class="info-value">12345679</span>
+                    <span class="info-value" data-profile-value="bankAccountNumber">12345679</span>
                   </div>
                   <div class="info-pair">
                     <span class="info-label">Bank Name</span>
-                    <span class="info-value">ADCB</span>
+                    <span class="info-value" data-profile-value="bankBankName">ADCB</span>
                   </div>
                 </div>
                 <div class="info-cell">
                   <div class="info-pair">
                     <span class="info-label">IBAN</span>
-                    <span class="info-value">12345679</span>
+                    <span class="info-value" data-profile-value="bankIban">12345679</span>
                   </div>
                   <div class="info-pair">
                     <span class="info-label">Branch</span>
-                    <span class="info-value">Dubai</span>
+                    <span class="info-value" data-profile-value="bankBranch">Dubai</span>
                   </div>
                 </div>
               </div>
@@ -267,120 +269,46 @@
           </section>
 
           <section class="profile-section profile-docs">
-            <div class="doc-row">
-              <div class="doc-field">
-                <span class="doc-label">Trade License</span>
-                <div class="d-flex align-items-center gap-2">
-                  <label class="upload-field">
-                    <span class="upload-left">
-                      <span class="upload-text">Upload New Document</span>
-                    </span>
-                    <span class="upload-link-icon" aria-hidden="true">
-                      <span class="upload-icon" aria-hidden="true">
-                        <img src="assets/images/file.png" alt="">
-                      </span>
-                    </span>
-                    <input type="file" aria-label="Upload trade license">
-                  </label>
-                </div>
-              </div>
-              <div class="doc-field">
-                <span class="doc-label">License Expiry Date</span>
-                <div class="date-field">
-                  <input class="profile-input date-display" type="text" value="20.10.25" readonly>
-                  <input type="date" class="date-input" aria-hidden="true" tabindex="-1">
-                  <button class="calendar-btn" type="button" aria-label="Open calendar">
-                    <svg viewBox="0 0 24 24">
-                      <rect x="3" y="5" width="18" height="16" rx="2" />
-                      <path d="M8 3v4M16 3v4M3 9h18" />
-                    </svg>
-                  </button>
-                </div>
-              </div>
-              <button class="approval-btn" type="button">Submit for Approval</button>
+            <div class="section-header">
+              <h2 class="section-title">Company Details information</h2>
             </div>
-
-            <div class="doc-row">
-              <div class="doc-field">
-                <span class="doc-label">Vat Certificate</span>
-                <div class="d-flex align-items-center gap-2">
-                  <label class="upload-field">
-                    <span class="upload-left">
-                      <span class="upload-text">Upload New Document</span>
-                    </span>
-                    <span class="upload-link-icon" aria-hidden="true">
-                      <span class="upload-icon" aria-hidden="true">
-                        <img src="assets/images/file.png" alt="">
-                      </span>
-                    </span>
-                    <input type="file" aria-label="Upload vat certificate">
-                  </label>
+            <div class="info-card">
+              <div class="info-row info-row--agency">
+                <div class="info-cell">
+                  <div class="info-pair">
+                    <span class="info-label">Trade License</span>
+                    <span class="info-value" data-profile-value="companyTradeLicense">file name</span>
+                  </div>
+                  <div class="info-pair">
+                    <span class="info-label">License Expiry Date</span>
+                    <span class="info-value" data-profile-value="companyLicenseExpiry">20 Jan 26</span>
+                  </div>
+                </div>
+                <div class="info-cell">
+                  <div class="info-pair">
+                    <span class="info-label">Vat Certificate</span>
+                    <span class="info-value" data-profile-value="companyVatCertificate">file name</span>
+                  </div>
+                  <div class="info-pair">
+                    <span class="info-label">Certificate Expiry Date</span>
+                    <span class="info-value" data-profile-value="companyVatExpiry">20 Jan 26</span>
+                  </div>
+                </div>
+                <div class="info-cell">
+                  <div class="info-pair">
+                    <span class="info-label">Go AML</span>
+                    <span class="info-value" data-profile-value="companyGoAml">file name</span>
+                  </div>
+                  <div class="info-pair">
+                    <span class="info-label">Rera Certificate</span>
+                    <span class="info-value" data-profile-value="companyReraCertificate">file name</span>
+                  </div>
+                  <div class="info-pair">
+                    <span class="info-label">Certificate Expiry Date</span>
+                    <span class="info-value" data-profile-value="companyReraExpiry">20 Jan 26</span>
+                  </div>
                 </div>
               </div>
-              <div class="doc-field">
-                <span class="doc-label">Certificate Expiry Date</span>
-                <div class="date-field">
-                  <input class="profile-input date-display" type="text" value="20.10.25" readonly>
-                  <input type="date" class="date-input" aria-hidden="true" tabindex="-1">
-                  <button class="calendar-btn" type="button" aria-label="Open calendar">
-                    <svg viewBox="0 0 24 24">
-                      <rect x="3" y="5" width="18" height="16" rx="2" />
-                      <path d="M8 3v4M16 3v4M3 9h18" />
-                    </svg>
-                  </button>
-                </div>
-              </div>
-              <button class="approval-btn" type="button">Submit for Approval</button>
-            </div>
-
-            <div class="doc-row">
-              <div class="doc-field">
-                <span class="doc-label">Go AML</span>
-                <label class="upload-field">
-                  <span class="upload-left">
-                    <span class="upload-text">Choose Document</span>
-                  </span>
-                  <span class="upload-link-icon" aria-hidden="true">
-                    <span class="upload-icon" aria-hidden="true">
-                      <img src="assets/images/file.png" alt="">
-                    </span>
-                  </span>
-                  <input type="file" aria-label="Upload go aml document">
-                </label>
-              </div>
-              <div class="doc-field doc-field--empty" aria-hidden="true"></div>
-              <button class="approval-btn" type="button">Submit for Approval</button>
-            </div>
-
-            <div class="doc-row">
-              <div class="doc-field">
-                <span class="doc-label">Rera Certificate</span>
-                <label class="upload-field">
-                  <span class="upload-left">
-                    <span class="upload-text">Choose Document</span>
-                  </span>
-                  <span class="upload-link-icon" aria-hidden="true">
-                    <span class="upload-icon" aria-hidden="true">
-                      <img src="assets/images/file.png" alt="">
-                    </span>
-                  </span>
-                  <input type="file" aria-label="Upload rera certificate">
-                </label>
-              </div>
-              <div class="doc-field">
-                <span class="doc-label">Certificate Expiry Date</span>
-                <div class="date-field">
-                  <input class="profile-input date-display" type="text" value="20.10.25" readonly>
-                  <input type="date" class="date-input" aria-hidden="true" tabindex="-1">
-                  <button class="calendar-btn" type="button" aria-label="Open calendar">
-                    <svg viewBox="0 0 24 24">
-                      <rect x="3" y="5" width="18" height="16" rx="2" />
-                      <path d="M8 3v4M16 3v4M3 9h18" />
-                    </svg>
-                  </button>
-                </div>
-              </div>
-              <button class="approval-btn" type="button">Submit for Approval</button>
             </div>
           </section>
         </div>
@@ -412,13 +340,14 @@
                   <span class="agent-status">Active</span>
                   <span class="agent-actions-cell">
                     <div class="agent-actions">
-                      <button class="agent-action" type="button" aria-label="Edit agent">
+                      <!-- <button class="agent-action" type="button" aria-label="Edit agent">
                         <div class="icons">
                           <img src="assets/images/edit-logo.png" alt="edit icon">
                         </div>
                         <span>Edit</span>
-                      </button>
-                      <button class="agent-action" type="button" aria-label="Generate password">
+                      </button> -->
+                      <button class="agent-action" type="button" aria-label="Generate password"
+                        data-password-trigger>
                         <div class="icons">
                           <img src="assets/images/password-icon.png" alt="password icon">
                         </div>
@@ -578,6 +507,244 @@
           </section>
         </div>
       </div>
+
+      <div class="profile-edit-modal" id="profileEditModal" aria-hidden="true">
+        <div class="profile-edit-modal__overlay" data-profile-edit-close></div>
+        <div class="profile-edit-modal__dialog" role="dialog" aria-modal="true" aria-labelledby="profile-edit-title">
+          <section class="profile-edit-form">
+            <div class="profile-edit-card">
+              <button class="profile-edit-close" type="button" data-profile-edit-close aria-label="Close">x</button>
+              <h2 class="profile-edit-title" id="profile-edit-title">Update Profile</h2>
+              <form class="profile-edit-grid" id="profileEditForm" novalidate>
+                <div class="profile-edit-section">
+                  <h3 class="profile-edit-heading">Agency Information</h3>
+                  <div class="profile-edit-fields">
+                    <div class="profile-edit-field">
+                      <label class="profile-edit-label" for="editAgencyName">Agency Name</label>
+                      <input class="profile-edit-input" id="editAgencyName" type="text"
+                        data-profile-field="agencyName">
+                    </div>
+                    <div class="profile-edit-field">
+                      <label class="profile-edit-label" for="editAgencyEmail">Email</label>
+                      <input class="profile-edit-input" id="editAgencyEmail" type="email"
+                        data-profile-field="agencyEmail">
+                    </div>
+                    <div class="profile-edit-field">
+                      <label class="profile-edit-label" for="editAgencyCity">City</label>
+                      <input class="profile-edit-input" id="editAgencyCity" type="text"
+                        data-profile-field="agencyCity">
+                    </div>
+                    <div class="profile-edit-field">
+                      <label class="profile-edit-label" for="editAgencyCategory">Agency Category</label>
+                      <div class="profile-edit-select-wrap">
+                        <select class="profile-edit-select" id="editAgencyCategory"
+                          data-profile-field="agencyCategory">
+                          <option value="Select Category">Select Category</option>
+                          <option value="Rera Certified Agency">Rera Certified Agency</option>
+                          <option value="Other Agency">Other Agency</option>
+                        </select>
+                      </div>
+                    </div>
+                    <div class="profile-edit-field">
+                      <label class="profile-edit-label" for="editAgencyTradeLicenseNumber">Trade License Number</label>
+                      <input class="profile-edit-input" id="editAgencyTradeLicenseNumber" type="text"
+                        data-profile-field="agencyTradeLicenseNumber">
+                    </div>
+                    <div class="profile-edit-field">
+                      <label class="profile-edit-label" for="editAgencyPhone">Phone</label>
+                      <input class="profile-edit-input" id="editAgencyPhone" type="text"
+                        data-profile-field="agencyPhone">
+                    </div>
+                    <div class="profile-edit-field">
+                      <label class="profile-edit-label" for="editAgencyCountry">Country</label>
+                      <input class="profile-edit-input" id="editAgencyCountry" type="text"
+                        data-profile-field="agencyCountry">
+                    </div>
+                    <div class="profile-edit-field">
+                      <label class="profile-edit-label" for="editAgencyWebsite">Website</label>
+                      <input class="profile-edit-input" id="editAgencyWebsite" type="text"
+                        data-profile-field="agencyWebsite">
+                    </div>
+                    <div class="profile-edit-field">
+                      <label class="profile-edit-label" for="editAgencyTradeLicenseExpiry">Trade License Expiry Date</label>
+                      <input class="profile-edit-input" id="editAgencyTradeLicenseExpiry" type="text"
+                        data-profile-field="agencyTradeLicenseExpiry">
+                    </div>
+                    <div class="profile-edit-field">
+                      <label class="profile-edit-label" for="editAgencyAddress">Address</label>
+                      <input class="profile-edit-input" id="editAgencyAddress" type="text"
+                        data-profile-field="agencyAddress">
+                    </div>
+                    <div class="profile-edit-field">
+                      <label class="profile-edit-label" for="editAgencyPoBox">P.O.Box</label>
+                      <input class="profile-edit-input" id="editAgencyPoBox" type="text"
+                        data-profile-field="agencyPoBox">
+                    </div>
+                  </div>
+                </div>
+
+                <div class="profile-edit-section">
+                  <h3 class="profile-edit-heading">Admin Information</h3>
+                  <div class="profile-edit-fields">
+                    <div class="profile-edit-field">
+                      <label class="profile-edit-label" for="editAdminFirstName">Admin First Name</label>
+                      <input class="profile-edit-input" id="editAdminFirstName" type="text"
+                        data-profile-field="adminFirstName">
+                    </div>
+                    <div class="profile-edit-field">
+                      <label class="profile-edit-label" for="editAdminLastName">Admin Last Name</label>
+                      <input class="profile-edit-input" id="editAdminLastName" type="text"
+                        data-profile-field="adminLastName">
+                    </div>
+                    <div class="profile-edit-field">
+                      <label class="profile-edit-label" for="editAdminPhone">Phone</label>
+                      <input class="profile-edit-input" id="editAdminPhone" type="text"
+                        data-profile-field="adminPhone">
+                    </div>
+                    <div class="profile-edit-field">
+                      <label class="profile-edit-label" for="editAdminEmail">Email</label>
+                      <input class="profile-edit-input" id="editAdminEmail" type="email"
+                        data-profile-field="adminEmail">
+                    </div>
+                  </div>
+                </div>
+
+                <div class="profile-edit-section">
+                  <h3 class="profile-edit-heading">Bank Information</h3>
+                  <div class="profile-edit-fields">
+                    <div class="profile-edit-field">
+                      <label class="profile-edit-label" for="editBankAccountName">Account Name</label>
+                      <input class="profile-edit-input" id="editBankAccountName" type="text"
+                        data-profile-field="bankAccountName">
+                    </div>
+                    <div class="profile-edit-field">
+                      <label class="profile-edit-label" for="editBankSwiftCode">Swift Code</label>
+                      <input class="profile-edit-input" id="editBankSwiftCode" type="text"
+                        data-profile-field="bankSwiftCode">
+                    </div>
+                    <div class="profile-edit-field">
+                      <label class="profile-edit-label" for="editBankAccountNumber">Account Number</label>
+                      <input class="profile-edit-input" id="editBankAccountNumber" type="text"
+                        data-profile-field="bankAccountNumber">
+                    </div>
+                    <div class="profile-edit-field">
+                      <label class="profile-edit-label" for="editBankBankName">Bank Name</label>
+                      <input class="profile-edit-input" id="editBankBankName" type="text"
+                        data-profile-field="bankBankName">
+                    </div>
+                    <div class="profile-edit-field">
+                      <label class="profile-edit-label" for="editBankIban">IBAN</label>
+                      <input class="profile-edit-input" id="editBankIban" type="text"
+                        data-profile-field="bankIban">
+                    </div>
+                    <div class="profile-edit-field">
+                      <label class="profile-edit-label" for="editBankBranch">Branch</label>
+                      <input class="profile-edit-input" id="editBankBranch" type="text"
+                        data-profile-field="bankBranch">
+                    </div>
+                  </div>
+                </div>
+
+                <div class="profile-edit-section">
+                  <h3 class="profile-edit-heading">Company Details Information</h3>
+                  <div class="profile-edit-fields">
+                    <div class="profile-edit-field">
+                      <label class="profile-edit-label" for="editCompanyTradeLicense">Trade License</label>
+                      <div class="profile-edit-file">
+                        <input class="profile-edit-input profile-edit-file-input" id="editCompanyTradeLicense"
+                          type="file" data-profile-field="companyTradeLicense">
+                        <span class="profile-edit-file-icon" aria-hidden="true">
+                          <img src="assets/images/file.png" alt="">
+                        </span>
+                      </div>
+                    </div>
+                    <div class="profile-edit-field">
+                      <label class="profile-edit-label" for="editCompanyLicenseExpiry">License Expiry Date</label>
+                      <input class="profile-edit-input" id="editCompanyLicenseExpiry" type="text"
+                        data-profile-field="companyLicenseExpiry">
+                    </div>
+                    <div class="profile-edit-field">
+                      <label class="profile-edit-label" for="editCompanyVatCertificate">Vat Certificate</label>
+                      <div class="profile-edit-file">
+                        <input class="profile-edit-input profile-edit-file-input" id="editCompanyVatCertificate"
+                          type="file" data-profile-field="companyVatCertificate">
+                        <span class="profile-edit-file-icon" aria-hidden="true">
+                          <img src="assets/images/file.png" alt="">
+                        </span>
+                      </div>
+                    </div>
+                    <div class="profile-edit-field">
+                      <label class="profile-edit-label" for="editCompanyVatExpiry">Vat Certificate Expiry Date</label>
+                      <input class="profile-edit-input" id="editCompanyVatExpiry" type="text"
+                        data-profile-field="companyVatExpiry">
+                    </div>
+                    <div class="profile-edit-field">
+                      <label class="profile-edit-label" for="editCompanyGoAml">Go AML</label>
+                      <div class="profile-edit-file">
+                        <input class="profile-edit-input profile-edit-file-input" id="editCompanyGoAml" type="file"
+                          data-profile-field="companyGoAml">
+                        <span class="profile-edit-file-icon" aria-hidden="true">
+                          <img src="assets/images/file.png" alt="">
+                        </span>
+                      </div>
+                    </div>
+                    <div class="profile-edit-field">
+                      <label class="profile-edit-label" for="editCompanyReraCertificate">Rera Certificate</label>
+                      <div class="profile-edit-file">
+                        <input class="profile-edit-input profile-edit-file-input" id="editCompanyReraCertificate"
+                          type="file" data-profile-field="companyReraCertificate">
+                        <span class="profile-edit-file-icon" aria-hidden="true">
+                          <img src="assets/images/file.png" alt="">
+                        </span>
+                      </div>
+                    </div>
+                    <div class="profile-edit-field">
+                      <label class="profile-edit-label" for="editCompanyReraExpiry">Rera Certificate Expiry Date</label>
+                      <input class="profile-edit-input" id="editCompanyReraExpiry" type="text"
+                        data-profile-field="companyReraExpiry">
+                    </div>
+                  </div>
+                </div>
+
+                <div class="profile-edit-actions">
+                  <button class="profile-edit-submit" type="submit">Submit</button>
+                </div>
+              </form>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <div class="password-modal" id="passwordConfirmModal" aria-hidden="true">
+        <div class="password-modal__overlay" data-password-close></div>
+        <div class="password-modal__dialog" role="dialog" aria-modal="true" aria-labelledby="password-confirm-title">
+          <div class="password-modal__card">
+            <button class="password-modal__close" type="button" data-password-close aria-label="Close">x</button>
+            <h2 class="password-modal__title" id="password-confirm-title">Reset Password</h2>
+            <label class="password-confirm" for="passwordConfirmCheck">
+              <input type="checkbox" id="passwordConfirmCheck">
+              <span>Are you sure you want to change your password?</span>
+            </label>
+            <div class="password-modal__actions">
+              <button class="password-modal__action" type="button" data-password-confirm disabled>Confirm</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="password-modal" id="passwordSentModal" aria-hidden="true">
+        <div class="password-modal__overlay" data-password-close></div>
+        <div class="password-modal__dialog" role="dialog" aria-modal="true" aria-labelledby="password-sent-title">
+          <div class="password-modal__card">
+            <button class="password-modal__close" type="button" data-password-close aria-label="Close">x</button>
+            <h2 class="password-modal__title" id="password-sent-title">Link Sent</h2>
+            <p class="password-modal__text">A link has been sent on your mail to change your password.</p>
+            <div class="password-modal__actions">
+              <button class="password-modal__action" type="button" data-password-close>Close</button>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
   </main>
 
@@ -671,6 +838,34 @@
     const agentForm = document.getElementById("agentForm");
     const agentsTableBody = document.getElementById("agentsTableBody");
     const agentActionsTemplate = document.querySelector(".agents-table .agent-actions");
+    const profileEditButton = document.querySelector("[data-profile-edit]");
+    const profileEditModal = document.getElementById("profileEditModal");
+    const profileEditForm = document.getElementById("profileEditForm");
+    const profileEditCloseButtons = profileEditModal
+      ? profileEditModal.querySelectorAll("[data-profile-edit-close]")
+      : [];
+    const profileValueMap = {};
+    document.querySelectorAll("[data-profile-value]").forEach((node) => {
+      if (node.dataset.profileValue) {
+        profileValueMap[node.dataset.profileValue] = node;
+      }
+    });
+    const resetPasswordButton = document.querySelector("[data-reset-password]");
+    const passwordConfirmModal = document.getElementById("passwordConfirmModal");
+    const passwordSentModal = document.getElementById("passwordSentModal");
+    const passwordConfirmCheckbox = passwordConfirmModal
+      ? passwordConfirmModal.querySelector("#passwordConfirmCheck")
+      : null;
+    const passwordConfirmButton = passwordConfirmModal
+      ? passwordConfirmModal.querySelector("[data-password-confirm]")
+      : null;
+    const passwordConfirmCloseButtons = passwordConfirmModal
+      ? passwordConfirmModal.querySelectorAll("[data-password-close]")
+      : [];
+    const passwordSentCloseButtons = passwordSentModal
+      ? passwordSentModal.querySelectorAll("[data-password-close]")
+      : [];
+    let lastModalFocus = null;
 
     const setActivePanel = (panelName) => {
       if (!panelName) {
@@ -723,16 +918,152 @@
       return row;
     };
 
+    const getProfileValue = (key) => {
+      if (!key) {
+        return "";
+      }
+      const node = profileValueMap[key];
+      if (node) {
+        return node.textContent.trim();
+      }
+      return "";
+    };
+
+    const setProfileValue = (key, value) => {
+      if (!key) {
+        return;
+      }
+      const node = profileValueMap[key];
+      if (node) {
+        node.textContent = value;
+      }
+    };
+
+    const syncProfileEditForm = () => {
+      if (!profileEditForm) {
+        return;
+      }
+      const fields = profileEditForm.querySelectorAll("[data-profile-field]");
+      fields.forEach((field) => {
+        const key = field.dataset.profileField;
+        if (field.type === "file") {
+          field.value = "";
+          return;
+        }
+        field.value = getProfileValue(key);
+      });
+    };
+
+    const applyProfileEditForm = () => {
+      if (!profileEditForm) {
+        return;
+      }
+      const fields = profileEditForm.querySelectorAll("[data-profile-field]");
+      fields.forEach((field) => {
+        const key = field.dataset.profileField;
+        if (field.type === "file") {
+          const fileName = field.files && field.files[0] ? field.files[0].name : "";
+          if (fileName) {
+            setProfileValue(key, fileName);
+          }
+          return;
+        }
+        setProfileValue(key, field.value.trim());
+      });
+    };
+
+    const updateBodyModalState = () => {
+      const hasOpenModal =
+        (agentModal && agentModal.classList.contains("is-open")) ||
+        (profileEditModal && profileEditModal.classList.contains("is-open")) ||
+        (passwordConfirmModal && passwordConfirmModal.classList.contains("is-open")) ||
+        (passwordSentModal && passwordSentModal.classList.contains("is-open"));
+      document.body.classList.toggle("modal-open", hasOpenModal);
+    };
+
+    const setProfileEditModalOpen = (isOpen, restoreFocus = true) => {
+      if (!profileEditModal) {
+        return;
+      }
+      profileEditModal.classList.toggle("is-open", isOpen);
+      profileEditModal.setAttribute("aria-hidden", String(!isOpen));
+      updateBodyModalState();
+      if (isOpen) {
+        const focusTarget = profileEditModal.querySelector("input, select, textarea, button");
+        if (focusTarget) {
+          focusTarget.focus();
+        }
+      } else if (restoreFocus && lastModalFocus && typeof lastModalFocus.focus === "function") {
+        lastModalFocus.focus();
+      }
+    };
+
+    const openProfileEditModal = () => {
+      lastModalFocus = document.activeElement;
+      syncProfileEditForm();
+      setProfileEditModalOpen(true);
+    };
+
+    const closeProfileEditModal = () => {
+      setProfileEditModalOpen(false);
+    };
+
     const setAgentModalOpen = (isOpen) => {
       if (!agentModal) {
         return;
       }
       agentModal.classList.toggle("is-open", isOpen);
       agentModal.setAttribute("aria-hidden", String(!isOpen));
-      document.body.classList.toggle("modal-open", isOpen);
+      updateBodyModalState();
       if (isOpen && agentTitleField) {
         agentTitleField.focus();
       }
+    };
+
+    const setPasswordModalOpen = (modal, isOpen, restoreFocus = true) => {
+      if (!modal) {
+        return;
+      }
+      modal.classList.toggle("is-open", isOpen);
+      modal.setAttribute("aria-hidden", String(!isOpen));
+      updateBodyModalState();
+      if (isOpen) {
+        const focusTarget = modal.querySelector("input, button, select, textarea, a[href]");
+        if (focusTarget) {
+          focusTarget.focus();
+        }
+      } else if (restoreFocus && lastModalFocus && typeof lastModalFocus.focus === "function") {
+        lastModalFocus.focus();
+      }
+    };
+
+    const resetPasswordConfirmState = () => {
+      if (passwordConfirmCheckbox) {
+        passwordConfirmCheckbox.checked = false;
+      }
+      if (passwordConfirmButton) {
+        passwordConfirmButton.disabled = true;
+      }
+    };
+
+    const openPasswordConfirmModal = () => {
+      lastModalFocus = document.activeElement;
+      resetPasswordConfirmState();
+      setPasswordModalOpen(passwordConfirmModal, true);
+    };
+
+    const closePasswordConfirmModal = () => {
+      setPasswordModalOpen(passwordConfirmModal, false);
+      resetPasswordConfirmState();
+    };
+
+    const openPasswordSentModal = () => {
+      setPasswordModalOpen(passwordConfirmModal, false, false);
+      setPasswordModalOpen(passwordSentModal, true);
+    };
+
+    const closePasswordSentModal = () => {
+      setPasswordModalOpen(passwordSentModal, false);
     };
 
     if (addAgentButton) {
@@ -777,8 +1108,104 @@
       });
     }
 
+    if (profileEditButton) {
+      profileEditButton.addEventListener("click", () => {
+        openProfileEditModal();
+      });
+    }
+
+    if (profileEditCloseButtons.length) {
+      profileEditCloseButtons.forEach((button) => {
+        button.addEventListener("click", (event) => {
+          event.preventDefault();
+          closeProfileEditModal();
+        });
+      });
+    }
+
+    if (profileEditForm) {
+      profileEditForm.addEventListener("submit", (event) => {
+        event.preventDefault();
+        applyProfileEditForm();
+        closeProfileEditModal();
+      });
+    }
+
+    if (agentsTableBody) {
+      agentsTableBody.addEventListener("click", (event) => {
+        const passwordTrigger = event.target.closest("[data-password-trigger]");
+        if (passwordTrigger) {
+          openPasswordConfirmModal();
+        }
+      });
+    }
+
+    if (resetPasswordButton) {
+      resetPasswordButton.addEventListener("click", () => {
+        openPasswordConfirmModal();
+      });
+    }
+
+    if (passwordConfirmCheckbox) {
+      passwordConfirmCheckbox.addEventListener("change", () => {
+        if (passwordConfirmButton) {
+          passwordConfirmButton.disabled = !passwordConfirmCheckbox.checked;
+        }
+      });
+    }
+
+    if (passwordConfirmButton) {
+      passwordConfirmButton.addEventListener("click", () => {
+        if (passwordConfirmCheckbox && !passwordConfirmCheckbox.checked) {
+          return;
+        }
+        openPasswordSentModal();
+      });
+    }
+
+    if (passwordConfirmCloseButtons.length) {
+      passwordConfirmCloseButtons.forEach((button) => {
+        button.addEventListener("click", () => {
+          closePasswordConfirmModal();
+        });
+      });
+      passwordConfirmModal.addEventListener("click", (event) => {
+        if (event.target === passwordConfirmModal) {
+          closePasswordConfirmModal();
+        }
+      });
+    }
+
+    if (passwordSentCloseButtons.length) {
+      passwordSentCloseButtons.forEach((button) => {
+        button.addEventListener("click", () => {
+          closePasswordSentModal();
+        });
+      });
+      passwordSentModal.addEventListener("click", (event) => {
+        if (event.target === passwordSentModal) {
+          closePasswordSentModal();
+        }
+      });
+    }
+
     document.addEventListener("keydown", (event) => {
-      if (event.key === "Escape" && agentModal && agentModal.classList.contains("is-open")) {
+      if (event.key !== "Escape") {
+        return;
+      }
+      if (passwordSentModal && passwordSentModal.classList.contains("is-open")) {
+        closePasswordSentModal();
+        return;
+      }
+      if (passwordConfirmModal && passwordConfirmModal.classList.contains("is-open")) {
+        closePasswordConfirmModal();
+        return;
+      }
+      if (profileEditModal && profileEditModal.classList.contains("is-open")) {
+        closeProfileEditModal();
+        return;
+      }
+      if (agentModal && agentModal.classList.contains("is-open")) {
         setAgentModalOpen(false);
       }
     });

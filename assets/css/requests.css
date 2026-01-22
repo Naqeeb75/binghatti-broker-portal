@@ -110,9 +110,8 @@
   min-height: 34px;
   padding: 12px 26px;
   border-radius: 6px;
-  border: 1px solid rgba(255, 255, 255, 0.65);
-  background: var(--btn-grad);
-  box-shadow: var(--btn-glow);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: transparent;
   color: #ffffff;
   text-decoration: none;
   text-transform: uppercase;
@@ -525,6 +524,18 @@
   border-color: #3a3a3f transparent transparent;
 }
 
+.request-form-modal .request-info .info-tooltip {
+  top: calc(100% + 12px);
+  bottom: auto;
+}
+
+.request-form-modal .request-info .info-tooltip::after {
+  top: auto;
+  bottom: 100%;
+  border-width: 0 12px 16px;
+  border-color: transparent transparent #3a3a3f;
+}
+
 .request-info:hover .info-tooltip,
 .request-info:focus-within .info-tooltip {
   opacity: 1;
@@ -547,6 +558,83 @@
   display: block;
   font-weight: 200 !important;
   font-size: 12px;
+}
+
+.request-form-modal {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.2s ease, visibility 0.2s ease;
+  z-index: 25;
+}
+
+.request-form-modal.is-visible {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.request-form-modal__backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.7);
+}
+
+.request-form-modal__dialog {
+  position: relative;
+  width: min(980px, 100%);
+  max-height: calc(100vh - 64px);
+  overflow-y: auto;
+  z-index: 1;
+}
+
+.request-form-modal .requests-form {
+  margin-top: 0;
+}
+
+.request-form-modal .request-form-panel {
+  margin: 0;
+  max-width: 100%;
+}
+
+.request-form-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.request-form-title {
+  margin: 0;
+  font-size: 22px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #ffffff;
+}
+
+.request-form-close {
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  background: rgba(0, 0, 0, 0.55);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color 0.2s ease, filter 0.2s ease;
+}
+
+.request-form-close:hover,
+.request-form-close:focus {
+  border-color: rgba(255, 255, 255, 0.85);
+  filter: brightness(1.05);
 }
 
 body.modal-open {
@@ -855,6 +943,44 @@ body.modal-open {
   }
   .request-info .info-tooltip{
         bottom: calc(100% + 15px);
+  }
+
+  .request-form-modal .request-info .info-tooltip {
+    top: calc(100% + 12px);
+    bottom: auto;
+    transform: translate(-50%, 8px);
+  }
+
+  .request-form-modal .request-info:hover .info-tooltip,
+  .request-form-modal .request-info:focus-within .info-tooltip {
+    transform: translate(-50%, 0);
+  }
+
+  .request-form-modal .request-info .info-tooltip::after {
+    top: auto;
+    bottom: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    border-width: 0 10px 12px;
+    border-color: transparent transparent #3a3a3f;
+  }
+
+  .request-form-modal {
+    padding: 16px;
+  }
+
+  .request-form-modal__dialog {
+    max-height: calc(100vh - 32px);
+  }
+
+  .request-form-title {
+    font-size: 16px;
+    letter-spacing: 0.18em;
+  }
+
+  .request-form-close {
+    width: 32px;
+    height: 32px;
   }
 
   .request-modal__title {

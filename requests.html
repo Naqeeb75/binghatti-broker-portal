@@ -38,9 +38,9 @@
             <li class="nav-item">
               <a class="nav-link" href="home.html">Home</a>
             </li>
-            <li class="nav-item">
+            <!-- <li class="nav-item">
               <a class="nav-link" href="dashboard.html">Dashboard</a>
-            </li>
+            </li> -->
             <li class="nav-item">
               <a class="nav-link" href="explore.html">Explore Availability</a>
             </li>
@@ -98,12 +98,12 @@
         <div class="controls-right">
           <button class="request-btn" type="button" data-request-action="open">New Request</button>
           <button class="action-btn action-btn--icon-right" type="button">
-            <span>Export to Excel</span>
             <span class="btn-icon">
               <img src="assets/images/excel-logo.png" alt="excel icon" />
             </span>
+            <span>Export</span>
           </button>
-          <button class="filter-btn" type="button" aria-label="Filters">
+          <!-- <button class="filter-btn" type="button" aria-label="Filters">
             <span class="filter-line">
               <span class="filter-knob"></span>
             </span>
@@ -113,7 +113,7 @@
             <span class="filter-line">
               <span class="filter-knob filter-knob--bottom"></span>
             </span>
-          </button>
+          </button> -->
         </div>
       </section>
 
@@ -198,9 +198,19 @@
         </div>
       </section>
 
-      <section class="requests-form is-hidden">
-        <div class="request-form-panel">
-          <form class="request-form needs-validation" novalidate>
+      <div class="request-form-modal" id="requestFormModal" aria-hidden="true">
+        <div class="request-form-modal__backdrop" data-request-form-action="close"></div>
+        <div class="request-form-modal__dialog" role="dialog" aria-modal="true" aria-labelledby="request-form-title">
+          <section class="requests-form">
+            <div class="request-form-panel">
+              <form class="request-form needs-validation" novalidate>
+                <div class="request-form-header">
+                  <h2 class="request-form-title" id="request-form-title">New Request</h2>
+                  <button class="request-form-close" type="button" data-request-form-action="close"
+                    aria-label="Close">
+                    <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+                  </button>
+                </div>
             <div class="form-grid">
               <div class="field-group field-group--wide">
                 <label class="field-label" for="requestType">
@@ -332,12 +342,13 @@
             </div>
 
             <div class="form-actions">
-              <button class="back-form-btn" type="button" data-request-action="back">Back</button>
               <button class="submit-btn" type="submit">Submit</button>
             </div>
           </form>
         </div>
       </section>
+    </div>
+  </div>
     </div>
   </main>
 
@@ -357,12 +368,9 @@
   <script>
     (() => {
       const openBtn = document.querySelector("[data-request-action='open']");
-      const backBtn = document.querySelector("[data-request-action='back']");
-      const tableSection = document.querySelector(".requests-table");
-      const controlsSection = document.querySelector(".requests-controls");
-      const formSection = document.querySelector(".requests-form");
+      const formModal = document.querySelector("#requestFormModal");
       const form = document.querySelector(".request-form");
-      if (!openBtn || !backBtn || !tableSection || !formSection || !form) {
+      if (!openBtn || !formModal || !form) {
         return;
       }
 
@@ -374,6 +382,28 @@
       const modalCloseButtons = modal ? modal.querySelectorAll("[data-request-modal='close']") : [];
       const tableScroll = document.querySelector(".table-scroll");
       let pendingRequest = null;
+      let lastFocused = null;
+
+      const updateBodyModalState = () => {
+        const hasOpenModal =
+          (formModal && formModal.classList.contains("is-visible")) ||
+          (modal && modal.classList.contains("is-visible"));
+        document.body.classList.toggle("modal-open", hasOpenModal);
+      };
+
+      const setFormModalState = (isOpen, restoreFocus = true) => {
+        formModal.classList.toggle("is-visible", isOpen);
+        formModal.setAttribute("aria-hidden", isOpen ? "false" : "true");
+        updateBodyModalState();
+        if (isOpen) {
+          const focusTarget = form.querySelector("input, select, textarea, button");
+          if (focusTarget) {
+            focusTarget.focus();
+          }
+        } else if (restoreFocus && lastFocused && typeof lastFocused.focus === "function") {
+          lastFocused.focus();
+        }
+      };
 
       const formatDateShort = (value) => {
         if (!value) {
@@ -491,6 +521,17 @@
         });
       };
 
+      const openFormModal = () => {
+        lastFocused = document.activeElement;
+        clearValidation();
+        setFormModalState(true);
+      };
+
+      const closeFormModal = () => {
+        setFormModalState(false);
+        clearValidation();
+      };
+
       const resetForm = () => {
         form.reset();
         dateFields.forEach((field) => {
@@ -518,24 +559,13 @@
         clearValidation();
       };
 
-      const toggleView = (showForm) => {
-        formSection.classList.toggle("is-hidden", !showForm);
-        tableSection.classList.toggle("is-hidden", showForm);
-        if (controlsSection) {
-          controlsSection.classList.toggle("is-hidden", showForm);
-        }
-        if (!showForm) {
-          clearValidation();
-        }
-      };
-
       const openModal = () => {
         if (!modal) {
           return;
         }
         modal.classList.add("is-visible");
         modal.setAttribute("aria-hidden", "false");
-        document.body.classList.add("modal-open");
+        updateBodyModalState();
       };
 
       const closeModal = () => {
@@ -544,21 +574,23 @@
         }
         modal.classList.remove("is-visible");
         modal.setAttribute("aria-hidden", "true");
-        document.body.classList.remove("modal-open");
+        updateBodyModalState();
         if (pendingRequest) {
           addRequestToTable(pendingRequest);
           pendingRequest = null;
         }
-        toggleView(false);
         resetForm();
       };
 
       openBtn.addEventListener("click", () => {
-        toggleView(true);
+        openFormModal();
       });
 
-      backBtn.addEventListener("click", () => {
-        toggleView(false);
+      formModal.addEventListener("click", (event) => {
+        const closeTarget = event.target.closest("[data-request-form-action='close']");
+        if (closeTarget) {
+          closeFormModal();
+        }
       });
 
       if (modal) {
@@ -573,8 +605,15 @@
       }
 
       document.addEventListener("keydown", (event) => {
-        if (event.key === "Escape" && modal && modal.classList.contains("is-visible")) {
+        if (event.key !== "Escape") {
+          return;
+        }
+        if (modal && modal.classList.contains("is-visible")) {
           closeModal();
+          return;
+        }
+        if (formModal && formModal.classList.contains("is-visible")) {
+          closeFormModal();
         }
       });
 
@@ -610,11 +649,12 @@
             modalNumber.textContent = pendingRequest.requestNumber;
           }
           if (modal) {
+            setFormModalState(false, false);
             openModal();
           } else if (pendingRequest) {
+            setFormModalState(false);
             addRequestToTable(pendingRequest);
             pendingRequest = null;
-            toggleView(false);
             resetForm();
           }
         }
