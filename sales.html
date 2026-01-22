@@ -34,9 +34,9 @@
             <li class="nav-item">
               <a class="nav-link" href="home.html">Home</a>
             </li>
-            <li class="nav-item">
+            <!-- <li class="nav-item">
               <a class="nav-link" href="dashboard.html">Dashboard</a>
-            </li>
+            </li> -->
             <li class="nav-item">
               <a class="nav-link" href="explore.html">Explore Availability</a>
             </li>
@@ -94,29 +94,22 @@
         <div class="controls-left">
           <button class="pill-btn pill-btn--active lead-btn" type="button" aria-pressed="true">Manage Leads</button>
           <button class="pill-btn opp-btn" type="button" aria-pressed="false">Manage Opportunities</button>
+          <button class="pill-btn sent-offers-btn" type="button" aria-pressed="false">Sent Offers</button>
         </div>
         <div class="controls-right">
-          <button class="action-btn action-btn--icon-right" type="button">
-            <span>Sent Offers</span>
-            <span class="btn-icon">
-              <img src="assets/images/sales-logo.png" alt="sales icon">
-            </span>
-          </button>
           <button class="action-btn action-btn--icon-left add-lead-btn" type="button">
             <span class="btn-icon btn-icon--menu">
-              <span class="btn-icon-line"></span>
-              <span class="btn-icon-line"></span>
-              <span class="btn-icon-line"></span>
+              <img src="assets/images/register.png" alt="register your customer icon">
             </span>
             <span>Register</span>
           </button>
           <button class="action-btn action-btn--icon-right" type="button">
-            <span>Export to Excel</span>
             <span class="btn-icon">
                 <img src="assets/images/excel-logo.png" alt="excel icon">
             </span>
+            <span>Export</span>
           </button>
-          <button class="filter-btn" type="button" aria-label="Filters">
+          <!-- <button class="filter-btn" type="button" aria-label="Filters">
             <span class="filter-line">
               <span class="filter-knob"></span>
             </span>
@@ -126,7 +119,7 @@
             <span class="filter-line">
               <span class="filter-knob filter-knob--bottom"></span>
             </span>
-          </button>
+          </button> -->
         </div>
       </section>
 
@@ -135,12 +128,11 @@
           <div class="table-grid table-striped">
             <div class="table-row table-header">
               <span>Lead Id</span>
-              <span>Unit</span>
               <span>First Name</span>
               <span>Last Name</span>
               <span>Email Id</span>
               <span>Phone No.</span>
-              <span>Country#</span>
+              <span>Country</span>
             </div>
             <div class="table-scroll">
               <div class="table-row">

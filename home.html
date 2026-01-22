@@ -11,6 +11,10 @@
 
   <link rel="stylesheet" href="https://unpkg.com/flickity@2/dist/flickity.min.css" />
 
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+    integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
+
   <link rel="stylesheet" href="assets/css/style.css" />
   <link rel="stylesheet" href="assets/css/home.css" />
 
@@ -37,9 +41,9 @@
             <li class="nav-item">
               <a class="nav-link active" aria-current="page" href="#">Home</a>
             </li>
-            <li class="nav-item">
+            <!-- <li class="nav-item">
               <a class="nav-link" href="dashboard.html">Dashboard</a>
-            </li>
+            </li> -->
             <li class="nav-item">
               <a class="nav-link" href="explore.html">Explore Availability</a>
             </li>
@@ -107,8 +111,8 @@
         </div>
 
         <div class="col-12 col-md-6 col-xl-4">
-          <a class="tool-card" href="#">
-            <span class="tool-text">Register<br />Your Customer</span>
+          <a class="tool-card" href="#" data-lead-trigger aria-haspopup="dialog" aria-controls="newLeadModal">
+            <span class="tool-text">New Lead</span>
             <span class="tool-icon" aria-hidden="true">
                 <img src="assets/images/register.png" alt="register your customer icon" />
             </span>
@@ -124,7 +128,7 @@
           </a>
         </div>
 
-        <div class="col-12 col-md-6 col-xl-4">
+        <!-- <div class="col-12 col-md-6 col-xl-4">
           <a class="tool-card" href="#">
             <span class="tool-text">Upcoming<br />Events</span>
             <span class="tool-icon" aria-hidden="true">
@@ -149,7 +153,7 @@
                 <img src="assets/images/launch.png" alt="launches icon" />
             </span>
           </a>
-        </div>
+        </div> -->
       </div>
       </div>
 
@@ -298,6 +302,379 @@
       </section>
     </div>
   </main>
+
+  <div class="lead-modal" id="newLeadModal" aria-hidden="true">
+    <div class="lead-modal__backdrop" data-lead-action="close"></div>
+    <div class="lead-modal__dialog" role="dialog" aria-modal="true" aria-labelledby="newLeadTitle" tabindex="-1">
+      <section class="register-section register-section--modal">
+        <div class="register-shell">
+          <div class="register-panel">
+            <form class="register-form" id="newLeadForm" novalidate>
+              <div class="register-header">
+                <h2 id="newLeadTitle">Register New Lead</h2>
+                <button class="lead-modal__close" type="button" data-lead-action="close" aria-label="Close">
+                  <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+                </button>
+              </div>
+              <div class="register-grid">
+                <div class="register-field">
+                  <label class="register-label" for="registerFirstName">First Name*</label>
+                  <input class="register-control" id="registerFirstName" type="text" placeholder="Put the first name"
+                    required />
+                  <div class="register-feedback">Please enter the first name.</div>
+                </div>
+                <div class="register-field">
+                  <label class="register-label" for="registerMiddleName">Middle Name</label>
+                  <input class="register-control" id="registerMiddleName" type="text" placeholder="Put the middle name" />
+                </div>
+                <div class="register-field">
+                  <label class="register-label" for="registerLastName">Last Name*</label>
+                  <input class="register-control" id="registerLastName" type="text" placeholder="Put the last name"
+                    required />
+                  <div class="register-feedback">Please enter the last name.</div>
+                </div>
+                <div class="register-field">
+                  <label class="register-label" for="registerResidence">Country of Residence*</label>
+                  <div class="select-wrap">
+                    <select class="register-control register-select" id="registerResidence" required>
+                      <option value="" selected disabled>Select</option>
+                      <option>United Arab Emirates</option>
+                      <option>Saudi Arabia</option>
+                      <option>United Kingdom</option>
+                    </select>
+                    <i class="fa-solid fa-angle-down" aria-hidden="true"></i>
+                  </div>
+                  <div class="register-feedback">Please select a country of residence.</div>
+                </div>
+                <div class="register-field">
+                  <label class="register-label" for="registerPrimaryPhone">Primary Phone Number*</label>
+                  <div class="phone-field">
+                    <div class="select-wrap">
+                      <select class="register-control register-select phone-code" id="registerPrimaryCode" required>
+                        <option value="" selected disabled>Code</option>
+                      </select>
+                      <i class="fa-solid fa-angle-down" aria-hidden="true"></i>
+                    </div>
+                    <input class="register-control phone-input" id="registerPrimaryPhone" type="tel"
+                      placeholder="000 00 00" required />
+                  </div>
+                  <div class="register-feedback">Please enter the primary phone number.</div>
+                </div>
+                <div class="register-field">
+                  <label class="register-label" for="registerSecondaryPhone">Secondary Phone Number</label>
+                  <div class="phone-field">
+                    <div class="select-wrap">
+                      <select class="register-control register-select phone-code" id="registerSecondaryCode">
+                        <option value="" selected disabled>Code</option>
+                      </select>
+                      <i class="fa-solid fa-angle-down" aria-hidden="true"></i>
+                    </div>
+                    <input class="register-control phone-input" id="registerSecondaryPhone" type="tel"
+                      placeholder="000 00 00" />
+                  </div>
+                </div>
+                <div class="register-field">
+                  <label class="register-label" for="registerNationality">Nationality*</label>
+                  <div class="select-wrap">
+                    <select class="register-control register-select" id="registerNationality" required>
+                      <option value="" selected disabled>Select</option>
+                    </select>
+                    <i class="fa-solid fa-angle-down" aria-hidden="true"></i>
+                  </div>
+                  <div class="register-feedback">Please select a nationality.</div>
+                </div>
+                <div class="register-field">
+                  <label class="register-label" for="registerEmail">Email*</label>
+                  <input class="register-control" id="registerEmail" type="email" placeholder="Put the email" required />
+                  <div class="register-feedback">Please enter a valid email.</div>
+                </div>
+                <div class="register-field">
+                  <label class="register-label" for="registerManagerEmail">Relationship Manager (Email)</label>
+                  <input class="register-control" id="registerManagerEmail" type="email" placeholder="Put the email id" />
+                </div>
+              </div>
+              <div class="register-actions">
+                <button class="register-submit" type="submit">Submit</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      const leadTrigger = document.querySelector("[data-lead-trigger]");
+      const leadModal = document.querySelector("#newLeadModal");
+      const leadForm = document.querySelector("#newLeadForm");
+      if (!leadTrigger || !leadModal) {
+        return;
+      }
+
+      const nationalitySelect = leadForm
+        ? leadForm.querySelector("#registerNationality")
+        : null;
+      const primaryCodeSelect = leadForm
+        ? leadForm.querySelector("#registerPrimaryCode")
+        : null;
+      const secondaryCodeSelect = leadForm
+        ? leadForm.querySelector("#registerSecondaryCode")
+        : null;
+      const registerControls = leadForm
+        ? Array.from(leadForm.querySelectorAll(".register-control"))
+        : [];
+
+      let lastFocused = null;
+      let leadDataLoaded = false;
+      let countryDataPromise;
+
+      const setSelectOptions = (select, placeholder, options) => {
+        if (!select) {
+          return;
+        }
+        select.innerHTML = "";
+        const placeholderOption = document.createElement("option");
+        placeholderOption.value = "";
+        placeholderOption.textContent = placeholder;
+        placeholderOption.selected = true;
+        select.appendChild(placeholderOption);
+        options.forEach((optionValue) => {
+          if (!optionValue) {
+            return;
+          }
+          const option = document.createElement("option");
+          option.value = optionValue;
+          option.textContent = optionValue;
+          select.appendChild(option);
+        });
+      };
+
+      const setDefaultCode = (select, code) => {
+        if (!select) {
+          return;
+        }
+        const hasOption = Array.from(select.options).some(
+          (option) => option.value === code
+        );
+        if (hasOption) {
+          select.value = code;
+        }
+      };
+
+      const fetchCountryData = async () => {
+        if (!countryDataPromise) {
+          countryDataPromise = (async () => {
+            try {
+              const response = await fetch(
+                "https://restcountries.com/v3.1/all?fields=demonyms,idd,name",
+                { cache: "no-store" }
+              );
+              if (!response.ok) {
+                return null;
+              }
+              const data = await response.json();
+              return Array.isArray(data) ? data : null;
+            } catch (error) {
+              return null;
+            }
+          })();
+        }
+        return countryDataPromise;
+      };
+
+      const loadNationalities = async () => {
+        const fallback = ["Emirati", "Indian", "British"];
+        const data = await fetchCountryData();
+        if (!data) {
+          return fallback;
+        }
+        const nationalities = Array.from(
+          new Set(
+            data
+              .map((country) => {
+                const demonyms = country && country.demonyms;
+                const english = demonyms && demonyms.eng;
+                return english ? english.m || english.f : "";
+              })
+              .filter((value) => value)
+          )
+        ).sort((a, b) => a.localeCompare(b));
+        return nationalities.length ? nationalities : fallback;
+      };
+
+      const loadPhoneCodes = async () => {
+        const fallback = ["+971", "+91", "+44"];
+        const data = await fetchCountryData();
+        if (!data) {
+          return fallback;
+        }
+        const codes = new Set();
+        data.forEach((country) => {
+          const idd = country && country.idd;
+          if (!idd || !idd.root) {
+            return;
+          }
+          const root = idd.root;
+          const suffixes = Array.isArray(idd.suffixes) ? idd.suffixes : [];
+          if (!suffixes.length) {
+            codes.add(root);
+            return;
+          }
+          suffixes.forEach((suffix) => {
+            if (suffix) {
+              codes.add(`${root}${suffix}`);
+            }
+          });
+        });
+        const sortedCodes = Array.from(codes).sort((a, b) => {
+          const aNum = parseInt(a.replace(/\D/g, ""), 10);
+          const bNum = parseInt(b.replace(/\D/g, ""), 10);
+          if (Number.isFinite(aNum) && Number.isFinite(bNum) && aNum !== bNum) {
+            return aNum - bNum;
+          }
+          return a.localeCompare(b);
+        });
+        return sortedCodes.length ? sortedCodes : fallback;
+      };
+
+      const loadLeadFormData = async () => {
+        if (nationalitySelect) {
+          const nationalities = await loadNationalities();
+          setSelectOptions(nationalitySelect, "Select", nationalities);
+        }
+        if (primaryCodeSelect || secondaryCodeSelect) {
+          const phoneCodes = await loadPhoneCodes();
+          setSelectOptions(primaryCodeSelect, "Code", phoneCodes);
+          setSelectOptions(secondaryCodeSelect, "Code", phoneCodes);
+          setDefaultCode(primaryCodeSelect, "+971");
+          setDefaultCode(secondaryCodeSelect, "+971");
+        }
+      };
+
+      const showRegisterFieldState = (field) => {
+        const fieldGroup = field.closest(".register-field");
+        if (!fieldGroup) {
+          return;
+        }
+        const requiredControls = Array.from(
+          fieldGroup.querySelectorAll(".register-control[required]")
+        );
+        const hasInvalid = requiredControls.some(
+          (control) => !control.checkValidity()
+        );
+        requiredControls.forEach((control) => {
+          const invalid = !control.checkValidity();
+          control.classList.toggle("is-invalid", invalid);
+          control.setAttribute("aria-invalid", invalid ? "true" : "false");
+        });
+        const feedback = fieldGroup.querySelector(".register-feedback");
+        if (feedback) {
+          feedback.classList.toggle("is-visible", hasInvalid);
+        }
+        const phoneField = fieldGroup.querySelector(".phone-field");
+        if (phoneField) {
+          phoneField.classList.toggle("is-invalid", hasInvalid);
+        }
+      };
+
+      const clearRegisterValidation = () => {
+        if (!leadForm) {
+          return;
+        }
+        leadForm.classList.remove("was-validated");
+        registerControls.forEach((field) => {
+          field.classList.remove("is-invalid");
+          field.removeAttribute("aria-invalid");
+        });
+        leadForm.querySelectorAll(".phone-field").forEach((field) => {
+          field.classList.remove("is-invalid");
+        });
+        leadForm.querySelectorAll(".register-feedback").forEach((field) => {
+          field.classList.remove("is-visible");
+        });
+      };
+
+      const handleRegisterValidation = (event) => {
+        if (!leadForm || !leadForm.classList.contains("was-validated")) {
+          return;
+        }
+        const field = event.target.closest(".register-control");
+        if (field) {
+          showRegisterFieldState(field);
+        }
+      };
+
+      const setModalState = (isOpen) => {
+        leadModal.classList.toggle("is-open", isOpen);
+        leadModal.setAttribute("aria-hidden", isOpen ? "false" : "true");
+        document.body.classList.toggle("lead-modal-open", isOpen);
+        if (isOpen) {
+          const focusTarget = leadForm
+            ? leadForm.querySelector("input, select, textarea, button")
+            : null;
+          if (focusTarget) {
+            focusTarget.focus();
+          }
+        } else if (lastFocused && typeof lastFocused.focus === "function") {
+          lastFocused.focus();
+        }
+      };
+
+      const openModal = () => {
+        lastFocused = document.activeElement;
+        setModalState(true);
+        clearRegisterValidation();
+        if (!leadDataLoaded) {
+          leadDataLoaded = true;
+          loadLeadFormData();
+        }
+      };
+
+      const closeModal = () => {
+        setModalState(false);
+        clearRegisterValidation();
+      };
+
+      leadTrigger.addEventListener("click", (event) => {
+        event.preventDefault();
+        openModal();
+      });
+
+      leadModal.addEventListener("click", (event) => {
+        const closeTarget = event.target.closest("[data-lead-action='close']");
+        if (closeTarget) {
+          closeModal();
+        }
+      });
+
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && leadModal.classList.contains("is-open")) {
+          closeModal();
+        }
+      });
+
+      if (leadForm) {
+        leadForm.addEventListener("submit", (event) => {
+          const isValid = leadForm.checkValidity();
+          if (!isValid) {
+            event.preventDefault();
+            event.stopPropagation();
+          } else {
+            event.preventDefault();
+          }
+          leadForm.classList.add("was-validated");
+          registerControls.forEach((field) => {
+            if (field.required) {
+              showRegisterFieldState(field);
+            }
+          });
+        });
+        leadForm.addEventListener("input", handleRegisterValidation);
+        leadForm.addEventListener("change", handleRegisterValidation);
+      }
+    })();
+  </script>
 
   <script src="https://unpkg.com/flickity@2/dist/flickity.pkgd.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"

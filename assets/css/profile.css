@@ -281,6 +281,407 @@ body.modal-open {
     color: #ffffff;
 }
 
+.profile-edit-modal {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 28px;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.2s ease, visibility 0.2s ease;
+    z-index: 1000;
+}
+
+.profile-edit-modal.is-open {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+.profile-edit-modal__overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(5, 5, 8, 0.78);
+}
+
+.profile-edit-modal__dialog {
+    position: relative;
+    width: min(980px, 100%);
+    max-height: calc(100vh - 80px);
+    overflow-y: auto;
+    scrollbar-gutter: stable;
+    scrollbar-width: auto;
+    scrollbar-color: #b1b1ba #0a0a0a;
+    z-index: 1;
+}
+
+.profile-edit-modal__dialog::-webkit-scrollbar {
+    width: 10px !important;
+}
+
+.profile-edit-modal__dialog::-webkit-scrollbar-button {
+    width: 0;
+    height: 0;
+    display: none;
+}
+
+.profile-edit-modal__dialog::-webkit-scrollbar-track {
+    background: #0a0a0a;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 999px;
+}
+
+.profile-edit-modal__dialog::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #c7c7ce 0%, #6c6c76 100%);
+    border-radius: 999px;
+    border: 3px solid rgba(10, 10, 12, 0.85);
+}
+
+.profile-edit-modal__dialog::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, #d5d5dc 0%, #7a7a84 100%);
+}
+
+.profile-edit-card {
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    border-radius: 12px;
+    background: rgba(0, 0, 0, 0.72);
+    padding: 32px 28px 28px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    color: #ffffff;
+}
+
+.profile-edit-close {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    width: 34px;
+    height: 34px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    background: rgba(0, 0, 0, 0.7);
+    color: #ffffff;
+    font-size: 16px;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+.profile-edit-close:hover,
+.profile-edit-close:focus {
+    border-color: rgba(255, 255, 255, 0.9);
+    color: #ffffff;
+}
+
+.profile-edit-title {
+    margin: 0;
+    font-size: 18px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    text-align: center;
+}
+
+.profile-edit-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.profile-edit-section {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.profile-edit-heading {
+    margin: 0;
+    font-size: 12px;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.85);
+}
+
+.profile-edit-fields {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px 22px;
+}
+
+.profile-edit-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+}
+
+.profile-edit-label {
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.profile-edit-input,
+.profile-edit-select {
+    width: 100%;
+    height: 38px;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.45);
+    background: #050505;
+    color: #ffffff;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    font-size: 11px;
+    padding: 6px 12px;
+}
+
+.profile-edit-input:focus,
+.profile-edit-select:focus {
+    border-color: rgba(255, 255, 255, 0.7);
+    box-shadow: 0 0 0 0.12rem rgba(255, 255, 255, 0.12);
+    outline: none;
+}
+
+.profile-edit-file {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.profile-edit-file-input {
+    padding: 0 40px 0 12px;
+    line-height: 38px;
+    cursor: pointer;
+}
+
+.profile-edit-file-input::file-selector-button {
+    border: 0;
+    background: transparent;
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    height: 100%;
+    line-height: 38px;
+    margin-right: 12px;
+    padding: 0;
+    cursor: pointer;
+}
+
+.profile-edit-file-input::-webkit-file-upload-button {
+    border: 0;
+    background: transparent;
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    height: 100%;
+    line-height: 38px;
+    margin-right: 12px;
+    padding: 0;
+    cursor: pointer;
+}
+
+.profile-edit-file-icon {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    width: 18px;
+    height: 18px;
+    transform: translateY(-50%);
+    pointer-events: none;
+    opacity: 0.85;
+}
+
+.profile-edit-file-icon img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: contain;
+}
+
+.profile-edit-select-wrap {
+    position: relative;
+}
+
+.profile-edit-select-wrap::after {
+    content: "";
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    width: 6px;
+    height: 6px;
+    border-right: 1px solid rgba(255, 255, 255, 0.8);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.8);
+    transform: translateY(-50%) rotate(45deg);
+    pointer-events: none;
+}
+
+.profile-edit-select {
+    appearance: none;
+    padding-right: 28px;
+}
+
+.profile-edit-actions {
+    display: flex;
+    justify-content: flex-end;
+}
+
+.profile-edit-submit {
+    min-width: 160px;
+    height: 36px;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.7);
+    background: var(--btn-grad);
+    color: #ffffff;
+    text-transform: uppercase;
+    letter-spacing: 0.26em;
+    font-size: 11px;
+    box-shadow: var(--btn-glow);
+}
+
+.password-modal {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 28px;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.2s ease, visibility 0.2s ease;
+    z-index: 1000;
+}
+
+.password-modal.is-open {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+.password-modal__overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(5, 5, 8, 0.78);
+}
+
+.password-modal__dialog {
+    position: relative;
+    width: min(520px, 100%);
+    max-height: calc(100vh - 80px);
+    overflow-y: auto;
+    z-index: 1;
+}
+
+.password-modal__card {
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    border-radius: 12px;
+    background: rgba(0, 0, 0, 0.72);
+    padding: 32px 28px 28px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    text-align: center;
+    color: #ffffff;
+}
+
+.password-modal__close {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    width: 34px;
+    height: 34px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    background: rgba(0, 0, 0, 0.7);
+    color: #ffffff;
+    font-size: 16px;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+.password-modal__close:hover,
+.password-modal__close:focus {
+    border-color: rgba(255, 255, 255, 0.9);
+    color: #ffffff;
+}
+
+.password-modal__title {
+    margin: 0;
+    font-size: 18px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+}
+
+.password-modal__text {
+    margin: 0;
+    font-size: 13px;
+    letter-spacing: 0.12em;
+    text-transform: none;
+    color: rgba(255, 255, 255, 0.85);
+}
+
+.password-confirm {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 14px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.85);
+    text-align: left;
+    margin: 0;
+}
+
+.password-confirm input {
+    width: 16px;
+    height: 16px;
+    margin-top: 2px;
+}
+
+.password-modal__actions {
+    display: flex;
+    justify-content: center;
+}
+
+.password-modal__action {
+    min-width: 160px;
+    height: 36px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.65);
+    background: transparent;
+    color: #ffffff;
+    text-transform: uppercase;
+    letter-spacing: 0.3em;
+    font-size: 11px;
+    transition: border-color 0.2s ease, filter 0.2s ease;
+}
+
+.password-modal__action:hover,
+.password-modal__action:focus {
+    border-color: rgba(255, 255, 255, 0.85);
+    filter: brightness(1.05);
+}
+
+.password-modal__action:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    filter: none;
+}
+
 .agent-form-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1100,6 +1501,10 @@ body.modal-open {
         font-size: 6px;
         letter-spacing: 0.12em;
     }
+
+    .profile-edit-fields {
+        grid-template-columns: 1fr;
+    }
 }
 
 @media (max-width: 767px) {
@@ -1215,6 +1620,98 @@ body.modal-open {
         right: 10px;
         width: 30px;
         height: 30px;
+    }
+
+    .profile-edit-modal {
+        padding: 16px;
+    }
+
+    .profile-edit-modal__dialog {
+        max-height: calc(100vh - 32px);
+    }
+
+    .profile-edit-card {
+        padding: 26px 20px 22px;
+    }
+
+    .profile-edit-close {
+        top: 10px;
+        right: 10px;
+        width: 30px;
+        height: 30px;
+    }
+
+    .profile-edit-title {
+        font-size: 14px;
+        letter-spacing: 0.18em;
+    }
+
+    .profile-edit-heading {
+        font-size: 10px;
+        letter-spacing: 0.2em;
+    }
+
+    .profile-edit-label {
+        font-size: 9px;
+        letter-spacing: 0.16em;
+    }
+
+    .profile-edit-input,
+    .profile-edit-select {
+        font-size: 10px;
+        letter-spacing: 0.16em;
+    }
+
+    .profile-edit-actions {
+        justify-content: center;
+    }
+
+    .profile-edit-submit {
+        width: 100%;
+        min-width: 0;
+        font-size: 9px;
+        letter-spacing: 0.2em;
+    }
+
+    .password-modal {
+        padding: 16px;
+    }
+
+    .password-modal__dialog {
+        max-height: calc(100vh - 32px);
+    }
+
+    .password-modal__card {
+        padding: 26px 20px 22px;
+        gap: 14px;
+    }
+
+    .password-modal__close {
+        top: 10px;
+        right: 10px;
+        width: 30px;
+        height: 30px;
+    }
+
+    .password-modal__title {
+        font-size: 14px;
+        letter-spacing: 0.18em;
+    }
+
+    .password-modal__text {
+        font-size: 11px;
+        letter-spacing: 0.08em;
+    }
+
+    .password-confirm {
+        font-size: 10px;
+        letter-spacing: 0.12em;
+    }
+
+    .password-modal__action {
+        font-size: 9px;
+        letter-spacing: 0.2em;
+        min-width: 140px;
     }
 
     .agent-label {

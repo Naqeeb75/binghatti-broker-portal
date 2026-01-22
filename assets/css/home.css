@@ -440,3 +440,362 @@
     width: 210px;
   }
 }
+
+.lead-modal {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 24px;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  z-index: 2000;
+  transition: opacity 0.2s ease, visibility 0.2s ease;
+}
+
+.lead-modal.is-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.lead-modal__backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.7);
+}
+
+.lead-modal__dialog {
+  position: relative;
+  width: min(1180px, 100%);
+  max-height: calc(100vh - 64px);
+  overflow-y: auto;
+  z-index: 1;
+}
+
+.lead-modal-open {
+  overflow: hidden;
+}
+
+.lead-modal .register-section {
+  margin-top: 0;
+}
+
+.lead-modal .register-shell {
+  max-width: 100%;
+  padding: 0;
+}
+
+.lead-modal .register-panel {
+  min-height: 0;
+}
+
+.register-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.lead-modal__close {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  background: rgba(0, 0, 0, 0.55);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color 0.2s ease, filter 0.2s ease;
+}
+
+.lead-modal__close:hover,
+.lead-modal__close:focus {
+  border-color: rgba(255, 255, 255, 0.85);
+  filter: brightness(1.05);
+}
+
+.select-wrap {
+  position: relative;
+}
+
+.select-wrap i {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: rgba(255, 255, 255, 0.7);
+  pointer-events: none;
+  font-size: 12px;
+}
+
+.register-section {
+  margin-top: 26px;
+}
+
+.register-shell {
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.register-panel {
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  background: rgba(0, 0, 0, 0.75);
+  padding: 32px 36px 40px;
+  min-height: 420px;
+}
+
+.register-form {
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+}
+
+.register-form h2 {
+  font-size: 22px;
+  margin-bottom: 0;
+}
+
+.register-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px 24px;
+}
+
+.register-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.register-label {
+  font-size: 16px;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.register-control {
+  width: 100%;
+  height: 42px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  background: #000;
+  color: #ffffff;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  font-size: 14px;
+  padding: 0 16px;
+}
+
+.register-control::placeholder {
+  color: rgba(255, 255, 255, 0.45);
+}
+
+.register-control:focus {
+  outline: none;
+  border-color: rgba(255, 255, 255, 0.75);
+}
+
+.register-control.is-invalid {
+  border-color: #dc3545;
+  box-shadow: 0 0 0 1px rgba(220, 53, 69, 0.35);
+}
+
+.register-feedback {
+  display: none;
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #dc3545;
+}
+
+.register-feedback.is-visible {
+  display: block;
+}
+
+.register-select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 40px;
+}
+
+.phone-field {
+  display: flex;
+  align-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  border-radius: 8px;
+  background: #000;
+  height: 42px;
+  overflow: hidden;
+}
+
+.phone-field .select-wrap {
+  width: 78px;
+  height: 100%;
+  flex: 0 0 auto;
+}
+
+.phone-field .select-wrap i {
+  right: 8px;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.phone-field:focus-within {
+  border-color: rgba(255, 255, 255, 0.75);
+}
+
+.phone-field.is-invalid {
+  border-color: #dc3545;
+  box-shadow: 0 0 0 1px rgba(220, 53, 69, 0.35);
+}
+
+.phone-field .register-control {
+  height: 100%;
+  border: 0;
+  background: #000;
+}
+
+.phone-field .register-control.is-invalid {
+  border: 0;
+  box-shadow: none;
+}
+
+.phone-code {
+  text-align: left;
+  padding: 0 26px 0 12px;
+  min-width: auto;
+  border-right: 1px solid #fff !important;
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+}
+
+.phone-input {
+  padding: 0 16px;
+  border-left: 1px solid rgba(255, 255, 255, 0.35);
+  flex: 1 1 auto;
+}
+
+.register-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 10px;
+}
+
+.register-back {
+  min-width: 140px;
+  height: 36px;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  background: transparent;
+  color: #ffffff;
+  text-transform: uppercase;
+  letter-spacing: 0.28em;
+  font-size: 11px;
+  transition: border-color 0.2s ease, filter 0.2s ease;
+}
+
+.register-submit {
+  min-width: 200px;
+  height: 36px;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  background: var(--btn-grad);
+  box-shadow: var(--btn-glow);
+  color: #ffffff;
+  text-transform: uppercase;
+  letter-spacing: 0.3em;
+  font-size: 11px;
+  transition: border-color 0.2s ease, filter 0.2s ease;
+}
+
+.register-back:hover,
+.register-back:focus,
+.register-submit:hover,
+.register-submit:focus {
+  border-color: rgba(255, 255, 255, 0.85);
+  filter: brightness(1.05);
+}
+
+@media (max-width: 1199px) {
+  .register-panel {
+    padding: 28px 30px 34px;
+  }
+
+  .register-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 991px) {
+  .register-form h2 {
+    font-size: 18px;
+  }
+}
+
+@media (max-width: 767px) {
+  .lead-modal {
+    padding: 24px 16px;
+  }
+
+  .lead-modal__dialog {
+    max-height: calc(100vh - 48px);
+  }
+
+  .lead-modal__close {
+    width: 32px;
+    height: 32px;
+  }
+
+  .register-shell {
+    padding: 0 18px;
+  }
+
+  .register-panel {
+    padding: 24px 20px 28px;
+  }
+
+  .register-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .register-label {
+    font-size: 14px;
+    letter-spacing: 0.7px;
+  }
+
+  .register-control {
+    height: 40px;
+    font-size: 12px;
+    letter-spacing: 0.6px;
+  }
+
+  .phone-field {
+    height: 40px;
+  }
+
+  .phone-field .select-wrap {
+    width: 70px;
+  }
+
+  .register-actions {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .register-back,
+  .register-submit {
+    width: 100%;
+    min-width: 0;
+    font-size: 9px;
+    letter-spacing: 0.2em;
+  }
+}
