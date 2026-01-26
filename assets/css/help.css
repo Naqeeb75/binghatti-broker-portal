@@ -165,6 +165,11 @@
   gap: 16px;
 }
 
+.help-accordion-item {
+  display: grid;
+  gap: 0;
+}
+
 .help-accordion {
   width: 100%;
   border: 1px solid rgba(255, 255, 255, 0.35);
@@ -181,16 +186,102 @@
   transition: border-color 0.2s ease, color 0.2s ease;
 }
 
+.help-accordion.is-open {
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+  border-color: rgba(255, 255, 255, 0.75);
+}
+
 .help-accordion:hover {
   border-color: rgba(255, 255, 255, 0.75);
   color: #ffffff;
 }
 
 .accordion-icon {
-  font-size: 30px;
-  font-weight: 500;
-  line-height: 1;
-  letter-spacing: 0;
+  position: relative;
+  width: 22px;
+  height: 22px;
+  display: inline-block;
+  font-size: 0;
+  line-height: 0;
+}
+
+.help-accordion-panel {
+  border: 1px solid transparent;
+  border-top: none;
+  border-radius: 0 0 8px 8px;
+  padding: 0 18px;
+  background: rgba(8, 8, 8, 0.55);
+  color: rgba(255, 255, 255, 0.86);
+  text-transform: none;
+  letter-spacing: 0.3px;
+  font-size: 14px;
+  line-height: 1.6;
+  max-height: 0;
+  opacity: 0;
+  transform: translateY(-6px);
+  overflow: hidden;
+  transition: max-height 0.35s ease, opacity 0.3s ease, transform 0.3s ease,
+    padding 0.3s ease, border-color 0.3s ease;
+}
+
+.help-accordion-panel.is-open {
+  padding: 18px;
+  opacity: 1;
+  transform: translateY(0);
+  border-color: rgba(255, 255, 255, 0.35);
+}
+
+.accordion-icon::before,
+.accordion-icon::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 18px;
+  height: 2px;
+  background: #ffffff;
+  border-radius: 999px;
+  transform: translate(-50%, -50%);
+  transition: transform 0.25s ease;
+}
+
+.accordion-icon::after {
+  transform: translate(-50%, -50%) rotate(90deg);
+}
+
+.help-accordion.is-open .accordion-icon::before {
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.help-accordion.is-open .accordion-icon::after {
+  transform: translate(-50%, -50%) rotate(-45deg);
+}
+
+.help-terms-title {
+  font-family: "Dubai Bold", "Dubai", "Segoe UI", sans-serif;
+  font-size: 18px;
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+  margin-bottom: 12px;
+}
+
+.help-terms-section {
+  font-family: "Dubai Medium", "Dubai", "Segoe UI", sans-serif;
+  font-size: 16px;
+  text-transform: uppercase;
+  letter-spacing: 1.4px;
+  margin: 14px 0 8px;
+}
+
+.help-terms-text {
+  margin: 0 0 10px;
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.help-terms-text:last-child {
+  margin-bottom: 0;
 }
 
 @media (min-width: 1400px) {
@@ -319,6 +410,23 @@
   .help-accordion {
     font-size: 12px;
     letter-spacing: 1.2px;
+  }
+
+  .help-accordion-panel {
+    padding: 0 14px;
+    font-size: 12px;
+  }
+
+  .help-accordion-panel.is-open {
+    padding: 14px;
+  }
+
+  .help-terms-title {
+    font-size: 14px;
+  }
+
+  .help-terms-section {
+    font-size: 11px;
   }
 }
 

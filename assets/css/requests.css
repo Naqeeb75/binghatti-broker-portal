@@ -257,9 +257,9 @@
   scrollbar-gutter: stable;
 }
 
-.table-scroll .table-row {
+/* .table-scroll .table-row {
   border-bottom: 1px solid rgba(255, 255, 255, 0.3);
-}
+} */
 
 .view-btn {
   border: 1px solid rgba(255, 255, 255, 0.7);
