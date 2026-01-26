@@ -121,9 +121,7 @@
               </select>
               <i class="fa-solid fa-angle-down" aria-hidden="true"></i>
             </div>
-          </div>
-        </div>
-        <div class="filters-row filters-row--bottom">
+            <div class="filters-row filters-row--bottom">
           <div class="filters-right filters-right--price">
             <span class="filters-label">Price Range</span>
             <div class="price-range">
@@ -133,10 +131,17 @@
             </div>
           </div>
         </div>
+          </div>
+        </div>
+        
       </section>
 
       <section class="explore-results">
         <div class="property-scroll">
+          <div class="property-loader" id="propertyLoader" role="status" aria-live="polite">
+            <span class="property-spinner" aria-hidden="true"></span>
+            <span class="loader-text">Loading properties...</span>
+          </div>
           <div class="property-grid" id="propertyGrid"></div>
         </div>
       </section>
@@ -292,6 +297,8 @@
   <script>
     (async () => {
       const grid = document.querySelector("#propertyGrid");
+      const loader = document.querySelector("#propertyLoader");
+      const propertyScroll = document.querySelector(".property-scroll");
       const projectFilter = document.querySelector("#projectFilter");
       const unitTypeFilter = document.querySelector("#unitTypeFilter");
       const locationFilter = document.querySelector("#locationFilter");
@@ -315,6 +322,16 @@
       if (!grid) {
         return;
       }
+
+      const setLoading = (isLoading) => {
+        if (loader) {
+          loader.classList.toggle("is-hidden", !isLoading);
+        }
+        if (propertyScroll) {
+          propertyScroll.classList.toggle("is-loading", isLoading);
+        }
+        grid.setAttribute("aria-busy", isLoading ? "true" : "false");
+      };
 
       const numberFormatter = new Intl.NumberFormat("en-US", {
         maximumFractionDigits: 0,
@@ -468,9 +485,11 @@
         return [];
       };
 
+      setLoading(true);
       const projectData = await loadProjectData();
       const properties = mapProjectsToProperties(projectData);
       if (!properties.length) {
+        setLoading(false);
         grid.innerHTML = "<p>No properties available.</p>";
         return;
       }
@@ -601,9 +620,14 @@
         return sortedCodes.length ? sortedCodes : fallback;
       };
 
+      let hasRendered = false;
       const renderProperties = (items) => {
         if (!grid) {
           return;
+        }
+        if (!hasRendered) {
+          setLoading(false);
+          hasRendered = true;
         }
         if (!items.length) {
           grid.innerHTML = "<p>No properties found.</p>";

@@ -146,6 +146,9 @@
   text-transform: uppercase;
   letter-spacing: 1.6px;
   font-size: 12px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .search-input::placeholder {
@@ -174,6 +177,9 @@
   text-transform: uppercase;
   letter-spacing: 1.9px;
   font-size: 12px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .price-input:focus {
@@ -190,6 +196,7 @@
 }
 
 .filter-select {
+  width: 200px;
   min-width: 140px;
   height: 28px;
   padding: 0 32px 0 16px;
@@ -202,6 +209,9 @@
   font-size: 12px;
   appearance: none;
   -webkit-appearance: none;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .filter-select:focus {
@@ -227,6 +237,8 @@
   max-height: calc(100vh - 280px);
   overflow-y: auto;
   padding-right: 12px;
+  position: relative;
+  min-height: 220px;
 }
 
 .property-scroll::-webkit-scrollbar {
@@ -252,6 +264,52 @@
 .property-scroll {
   scrollbar-color: #777783 #0c0c0c;
   scrollbar-width: thin;
+}
+
+.property-scroll.is-loading {
+  overflow: hidden;
+}
+
+.property-loader {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  background: rgba(0, 0, 0, 0.6);
+  border-radius: 12px;
+  color: rgba(255, 255, 255, 0.85);
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  font-size: 10px;
+  z-index: 2;
+}
+
+.property-loader.is-hidden {
+  display: none;
+}
+
+.property-spinner {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 3px solid rgba(255, 255, 255, 0.2);
+  border-top-color: #ffffff;
+  animation: property-spin 0.85s linear infinite;
+}
+
+@keyframes property-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .property-spinner {
+    animation: none;
+  }
 }
 
 .property-grid {
@@ -824,6 +882,22 @@
   .register-form h2{
   font-size: 18px;
 }
+}
+
+@media (max-width: 786px) {
+  .filters-right {
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .filters-right .select-wrap {
+    width: 100%;
+  }
+
+  .filter-select {
+    width: 100%;
+  }
 }
 
 @media (max-width: 767px) {
