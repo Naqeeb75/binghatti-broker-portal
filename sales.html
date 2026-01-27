@@ -48,7 +48,7 @@
                 data-bs-toggle="dropdown" aria-expanded="false">My Sales</a>
               <ul class="dropdown-menu">
                 <li><a class="dropdown-item" href="sales.html?tab=leads">My Leads</a></li>
-                <li><a class="dropdown-item" href="sales.html?tab=opportunity">My Bookings</a></li>
+                <li><a class="dropdown-item" href="sales.html?tab=bookings">My Bookings</a></li>
                 <li><a class="dropdown-item" href="sales.html?tab=offers">My Offers</a></li>
               </ul>
             </li>
@@ -88,17 +88,17 @@
   <main class="sales-content">
     <div class="sales-shell">
       <section class="sales-controls">
-        <div class="controls-left">
+        <!-- <div class="controls-left">
           <button class="pill-btn pill-btn--active lead-btn" type="button" aria-pressed="true">Manage Leads</button>
           <button class="pill-btn opp-btn" type="button" aria-pressed="false">Manage Opportunities</button>
           <button class="pill-btn sent-offers-btn" type="button" aria-pressed="false">My Sales Offers</button>
-        </div>
+        </div> -->
         <div class="controls-right">
           <button class="action-btn action-btn--icon-left add-lead-btn" type="button">
             <span class="btn-icon btn-icon--menu">
               <img src="assets/images/register.png" alt="register your customer icon">
             </span>
-            <span>Register</span>
+            <span>Register New Lead</span>
           </button>
           <button class="action-btn action-btn--icon-right" type="button">
             <span class="btn-icon">
@@ -120,14 +120,172 @@
         </div>
       </section>
 
-      <section class="sales-table">
+      <section class="sales-table" data-sales-panel="leads">
         <div class="table-frame">
           <div class="table-grid table-striped">
             <div class="table-row table-header">
               <span>Project</span>
               <span>Unit</span>
-              <span>Sales Value</span>
-              <span>Sales Order Status</span>
+              <span>Selling Price</span>
+              <span>Status</span>
+              <span>Date</span>
+            </div>
+            <div class="table-scroll">
+              <div class="table-row">
+                <span>&nbsp;</span>
+                <span>&nbsp;</span>
+                <span>&nbsp;</span>
+                <span>&nbsp;</span>
+                <span>&nbsp;</span>
+              </div>
+              <div class="table-row">
+                <span>&nbsp;</span>
+                <span>&nbsp;</span>
+                <span>&nbsp;</span>
+                <span>&nbsp;</span>
+                <span>&nbsp;</span>
+              </div>
+              <div class="table-row">
+                <span>&nbsp;</span>
+                <span>&nbsp;</span>
+                <span>&nbsp;</span>
+                <span>&nbsp;</span>
+                <span>&nbsp;</span>
+              </div>
+              <div class="table-row">
+                <span>&nbsp;</span>
+                <span>&nbsp;</span>
+                <span>&nbsp;</span>
+                <span>&nbsp;</span>
+                <span>&nbsp;</span>
+              </div>
+              <div class="table-row">
+                <span>&nbsp;</span>
+                <span>&nbsp;</span>
+                <span>&nbsp;</span>
+                <span>&nbsp;</span>
+                <span>&nbsp;</span>
+              </div>
+              <div class="table-row">
+                <span>&nbsp;</span>
+                <span>&nbsp;</span>
+                <span>&nbsp;</span>
+                <span>&nbsp;</span>
+                <span>&nbsp;</span>
+              </div>
+              <div class="table-row">
+                <span>&nbsp;</span>
+                <span>&nbsp;</span>
+                <span>&nbsp;</span>
+                <span>&nbsp;</span>
+                <span>&nbsp;</span>
+              </div>
+              <div class="table-row">
+                <span>&nbsp;</span>
+                <span>&nbsp;</span>
+                <span>&nbsp;</span>
+                <span>&nbsp;</span>
+                <span>&nbsp;</span>
+              </div>
+              <div class="table-row">
+                <span>&nbsp;</span>
+                <span>&nbsp;</span>
+                <span>&nbsp;</span>
+                <span>&nbsp;</span>
+                <span>&nbsp;</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="sales-table is-hidden" data-sales-panel="bookings">
+        <div class="table-frame">
+          <div class="table-grid table-striped">
+            <div class="table-row table-header">
+              <span>Project</span>
+              <span>Unit</span>
+              <span>Selling Price</span>
+              <span>Status</span>
+              <span>Date</span>
+            </div>
+            <div class="table-scroll">
+              <div class="table-row">
+                <span>&nbsp;</span>
+                <span>&nbsp;</span>
+                <span>&nbsp;</span>
+                <span>&nbsp;</span>
+                <span>&nbsp;</span>
+              </div>
+              <div class="table-row">
+                <span>&nbsp;</span>
+                <span>&nbsp;</span>
+                <span>&nbsp;</span>
+                <span>&nbsp;</span>
+                <span>&nbsp;</span>
+              </div>
+              <div class="table-row">
+                <span>&nbsp;</span>
+                <span>&nbsp;</span>
+                <span>&nbsp;</span>
+                <span>&nbsp;</span>
+                <span>&nbsp;</span>
+              </div>
+              <div class="table-row">
+                <span>&nbsp;</span>
+                <span>&nbsp;</span>
+                <span>&nbsp;</span>
+                <span>&nbsp;</span>
+                <span>&nbsp;</span>
+              </div>
+              <div class="table-row">
+                <span>&nbsp;</span>
+                <span>&nbsp;</span>
+                <span>&nbsp;</span>
+                <span>&nbsp;</span>
+                <span>&nbsp;</span>
+              </div>
+              <div class="table-row">
+                <span>&nbsp;</span>
+                <span>&nbsp;</span>
+                <span>&nbsp;</span>
+                <span>&nbsp;</span>
+                <span>&nbsp;</span>
+              </div>
+              <div class="table-row">
+                <span>&nbsp;</span>
+                <span>&nbsp;</span>
+                <span>&nbsp;</span>
+                <span>&nbsp;</span>
+                <span>&nbsp;</span>
+              </div>
+              <div class="table-row">
+                <span>&nbsp;</span>
+                <span>&nbsp;</span>
+                <span>&nbsp;</span>
+                <span>&nbsp;</span>
+                <span>&nbsp;</span>
+              </div>
+              <div class="table-row">
+                <span>&nbsp;</span>
+                <span>&nbsp;</span>
+                <span>&nbsp;</span>
+                <span>&nbsp;</span>
+                <span>&nbsp;</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="sales-table is-hidden" data-sales-panel="offers">
+        <div class="table-frame">
+          <div class="table-grid table-striped">
+            <div class="table-row table-header">
+              <span>Project</span>
+              <span>Unit</span>
+              <span>Selling Price</span>
+              <span>Status</span>
               <span>Date</span>
             </div>
             <div class="table-scroll">
@@ -202,21 +360,23 @@
   </main>
 
   <script>
-    const leadBtn = document.querySelector(".lead-btn");
-    const oppBtn = document.querySelector(".opp-btn");
-    const addLeadBtn = document.querySelector(".add-lead-btn");
-
-    const setMode = (mode) => {
-      const isOpportunities = mode === "opportunities";
-      leadBtn.classList.toggle("pill-btn--active", !isOpportunities);
-      oppBtn.classList.toggle("pill-btn--active", isOpportunities);
-      leadBtn.setAttribute("aria-pressed", String(!isOpportunities));
-      oppBtn.setAttribute("aria-pressed", String(isOpportunities));
-      addLeadBtn.classList.toggle("is-hidden", isOpportunities);
-    };
-
-    leadBtn.addEventListener("click", () => setMode("leads"));
-    oppBtn.addEventListener("click", () => setMode("opportunities"));
+    (() => {
+      const panels = Array.from(document.querySelectorAll("[data-sales-panel]"));
+      if (!panels.length) {
+        return;
+      }
+      const tabParam = new URLSearchParams(window.location.search).get("tab");
+      const tabMap = {
+        leads: "leads",
+        bookings: "bookings",
+        offers: "offers",
+      };
+      const activePanel = tabMap[tabParam] || "leads";
+      panels.forEach((panel) => {
+        const isActive = panel.dataset.salesPanel === activePanel;
+        panel.classList.toggle("is-hidden", !isActive);
+      });
+    })();
   </script>
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
     integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"

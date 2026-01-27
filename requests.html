@@ -229,7 +229,8 @@
                 </label>
                 <div class="select-wrap">
                   <select id="requestType" class="field-control field-select" required>
-                    <option value="training" selected>Training</option>
+                    <option value="" selected disabled>Select request type</option>
+                    <option value="training">Training</option>
                     <option value="marketing">Video Shoot</option>
                     <option value="support">Marketing Support</option>
                   </select>    
@@ -242,7 +243,8 @@
                 <label class="field-label" for="requestSubType">Request Sub Type</label>
                 <div class="select-wrap">
                   <select id="requestSubType" class="field-control field-select">
-                    <option value="roadshow" selected>Roadshow</option>
+                    <option value="" selected disabled>Select sub type</option>
+                    <option value="roadshow">Roadshow</option>
                     <option value="seminar">Open House</option>
                     <option value="workshop">Sales trip</option>
                   </select>
@@ -378,8 +380,27 @@
       const modalNumber = modal ? modal.querySelector("[data-request-number]") : null;
       const modalCloseButtons = modal ? modal.querySelectorAll("[data-request-modal='close']") : [];
       const tableScroll = document.querySelector(".table-scroll");
+      const placeholderSelects = [
+        form.querySelector("#requestType"),
+        form.querySelector("#requestSubType"),
+        form.querySelector("#venue"),
+        form.querySelector("#language"),
+      ].filter(Boolean);
       let pendingRequest = null;
       let lastFocused = null;
+
+      const updateSelectPlaceholderState = (select) => {
+        if (!select) {
+          return;
+        }
+        select.classList.toggle("is-placeholder", !select.value);
+      };
+
+      const syncSelectPlaceholders = () => {
+        placeholderSelects.forEach((select) => {
+          updateSelectPlaceholderState(select);
+        });
+      };
 
       const updateBodyModalState = () => {
         const hasOpenModal =
@@ -522,6 +543,7 @@
         lastFocused = document.activeElement;
         clearValidation();
         setFormModalState(true);
+        syncSelectPlaceholders();
       };
 
       const closeFormModal = () => {
@@ -553,6 +575,7 @@
             picker.value = "";
           }
         });
+        syncSelectPlaceholders();
         clearValidation();
       };
 
@@ -665,6 +688,12 @@
 
       form.addEventListener("input", handleRealtimeValidation);
       form.addEventListener("change", handleRealtimeValidation);
+      placeholderSelects.forEach((select) => {
+        select.addEventListener("change", () => {
+          updateSelectPlaceholderState(select);
+        });
+      });
+      syncSelectPlaceholders();
 
       dateFields.forEach((field) => {
         const display = field.querySelector(".date-display");
