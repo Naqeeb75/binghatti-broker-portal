@@ -460,7 +460,7 @@
   border: 1px solid rgba(255, 255, 255, 0.45);
   background: rgba(0, 0, 0, 0.75);
   padding: 36px 46px 42px;
-  min-height: 420px;
+  min-height: 250px;
 }
 
 .offer-form {

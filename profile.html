@@ -48,20 +48,17 @@
               <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"
                 aria-expanded="false">My Sales</a>
               <ul class="dropdown-menu">
-                <li><a class="dropdown-item" href="commissions.html?status=pending">Pending Commissions</a></li>
-                <li><a class="dropdown-item" href="commissions.html?status=paid">Paid Commissions</a></li>
-                <li><a class="dropdown-item" href="explore.html">Availability</a></li>
                 <li><a class="dropdown-item" href="sales.html?tab=leads">My Leads</a></li>
-                <li><a class="dropdown-item" href="sales.html?tab=opportunity">My Opportunity</a></li>
-                <li><a class="dropdown-item" href="sales.html?tab=offers">Sent Offers</a></li>
+                <li><a class="dropdown-item" href="sales.html?tab=opportunity">My Bookings</a></li>
+                <li><a class="dropdown-item" href="sales.html?tab=offers">My Offers</a></li>
               </ul>
             </li>
             <li class="nav-item">
               <a class="nav-link" href="commissions.html">My Commissions</a>
             </li>
-            <li class="nav-item">
+            <!-- <li class="nav-item">
               <a class="nav-link" href="reports.html">Reports</a>
-            </li>
+            </li> -->
             <li class="nav-item">
               <a class="nav-link" href="requests.html">Requests</a>
             </li>
@@ -322,10 +319,10 @@
               <div class="table-row table-header">
                 <span>First Name</span>
                 <span>Last Name</span>
-                <span>Role</span>
-                <span>Agent Id</span>
-                <span>Email Id</span>
-                <span>Phone No.</span>
+                <!-- <span>Role</span>
+                <span>Agent Id</span> -->
+                <span>Email</span>
+                <span>Phone Number</span>
                 <span>Status</span>
                 <span>Actions</span>
               </div>
@@ -333,8 +330,6 @@
                 <div class="table-row">
                   <span>Mohammad</span>
                   <span>Ahmed</span>
-                  <span>Agent</span>
-                  <span>1154</span>
                   <span>123@gmail.co</span>
                   <span>+971000000</span>
                   <span class="agent-status">Active</span>
@@ -346,12 +341,12 @@
                         </div>
                         <span>Edit</span>
                       </button> -->
-                      <button class="agent-action" type="button" aria-label="Generate password"
+                      <button class="agent-action" type="button" aria-label="Reset password"
                         data-password-trigger>
                         <div class="icons">
                           <img src="assets/images/password-icon.png" alt="password icon">
                         </div>
-                        <span>Generate <br>Password</span>
+                        <span>Reset <br>Password</span>
                       </button>
                       <button class="agent-action" type="button" aria-label="Activate or deactivate">
                         <div class="icons">
@@ -369,22 +364,10 @@
                   <span>&nbsp;</span>
                   <span>&nbsp;</span>
                   <span>&nbsp;</span>
-                  <span>&nbsp;</span>
-                  <span>&nbsp;</span>
+                  <!-- <span>&nbsp;</span>
+                  <span>&nbsp;</span> -->
                 </div>
                 <div class="table-row table-row--empty" aria-hidden="true">
-                  <span>&nbsp;</span>
-                  <span>&nbsp;</span>
-                  <span>&nbsp;</span>
-                  <span>&nbsp;</span>
-                  <span>&nbsp;</span>
-                  <span>&nbsp;</span>
-                  <span>&nbsp;</span>
-                  <span>&nbsp;</span>
-                </div>
-                <div class="table-row table-row--empty" aria-hidden="true">
-                  <span>&nbsp;</span>
-                  <span>&nbsp;</span>
                   <span>&nbsp;</span>
                   <span>&nbsp;</span>
                   <span>&nbsp;</span>
@@ -400,21 +383,8 @@
                   <span>&nbsp;</span>
                   <span>&nbsp;</span>
                   <span>&nbsp;</span>
-                  <span>&nbsp;</span>
                 </div>
                 <div class="table-row table-row--empty" aria-hidden="true">
-                  <span>&nbsp;</span>
-                  <span>&nbsp;</span>
-                  <span>&nbsp;</span>
-                  <span>&nbsp;</span>
-                  <span>&nbsp;</span>
-                  <span>&nbsp;</span>
-                  <span>&nbsp;</span>
-                  <span>&nbsp;</span>
-                </div>
-                <div class="table-row table-row--empty" aria-hidden="true">
-                  <span>&nbsp;</span>
-                  <span>&nbsp;</span>
                   <span>&nbsp;</span>
                   <span>&nbsp;</span>
                   <span>&nbsp;</span>
@@ -425,6 +395,20 @@
                 <div class="table-row table-row--empty" aria-hidden="true">
                   <span>&nbsp;</span>
                   <span>&nbsp;</span>
+                  <span>&nbsp;</span>
+                  <span>&nbsp;</span>
+                  <span>&nbsp;</span>
+                  <span>&nbsp;</span>
+                </div>
+                <div class="table-row table-row--empty" aria-hidden="true">
+                  <span>&nbsp;</span>
+                  <span>&nbsp;</span>
+                  <span>&nbsp;</span>
+                  <span>&nbsp;</span>
+                  <span>&nbsp;</span>
+                  <span>&nbsp;</span>
+                </div>
+                <div class="table-row table-row--empty" aria-hidden="true">
                   <span>&nbsp;</span>
                   <span>&nbsp;</span>
                   <span>&nbsp;</span>
@@ -472,10 +456,7 @@
                   <div class="agent-phone">
                     <div class="agent-select-wrap">
                       <select class="agent-select" id="agentPhoneCode" required>
-                        <option value="+971">+971</option>
-                        <option value="+966">+966</option>
-                        <option value="+974">+974</option>
-                        <option value="+965">+965</option>
+                        <option value="" selected>Code</option>
                       </select>
                     </div>
                     <input class="agent-input" id="agentPhone" type="tel" placeholder="056 00 00 00" required>
@@ -485,7 +466,7 @@
                   <label class="agent-label" for="agentEmail">Email</label>
                   <input class="agent-input" id="agentEmail" type="email" placeholder="123@gmail.com" required>
                 </div>
-                <div class="agent-field">
+                <!-- <div class="agent-field">
                   <label class="agent-label" for="agentRole">Role</label>
                   <div class="agent-select-wrap">
                     <select class="agent-select" id="agentRole" required>
@@ -494,11 +475,11 @@
                       <option>Agent</option>
                     </select>
                   </div>
-                </div>
-                <div class="agent-field">
+                </div> -->
+                <!-- <div class="agent-field">
                   <label class="agent-label" for="agentId">Agent Id</label>
                   <input class="agent-input" id="agentId" type="text" placeholder="12345" required>
-                </div>
+                </div> -->
                 <div class="agent-actions-row">
                   <button class="agent-submit" type="submit">Add</button>
                 </div>
@@ -519,11 +500,11 @@
                 <div class="profile-edit-section">
                   <h3 class="profile-edit-heading">Agency Information</h3>
                   <div class="profile-edit-fields">
-                    <div class="profile-edit-field">
+                    <!-- <div class="profile-edit-field">
                       <label class="profile-edit-label" for="editAgencyName">Agency Name</label>
                       <input class="profile-edit-input" id="editAgencyName" type="text"
                         data-profile-field="agencyName">
-                    </div>
+                    </div> -->
                     <div class="profile-edit-field">
                       <label class="profile-edit-label" for="editAgencyEmail">Email</label>
                       <input class="profile-edit-input" id="editAgencyEmail" type="email"
@@ -547,18 +528,29 @@
                     </div>
                     <div class="profile-edit-field">
                       <label class="profile-edit-label" for="editAgencyTradeLicenseNumber">Trade License Number</label>
-                      <input class="profile-edit-input" id="editAgencyTradeLicenseNumber" type="text"
+                      <input class="profile-edit-input" id="editAgencyTradeLicenseNumber" type="number"
                         data-profile-field="agencyTradeLicenseNumber">
                     </div>
                     <div class="profile-edit-field">
                       <label class="profile-edit-label" for="editAgencyPhone">Phone</label>
-                      <input class="profile-edit-input" id="editAgencyPhone" type="text"
-                        data-profile-field="agencyPhone">
+                      <div class="profile-edit-phone">
+                        <div class="profile-edit-select-wrap">
+                          <select class="profile-edit-select" id="editAgencyPhoneCode">
+                            <option value="" selected>Code</option>
+                          </select>
+                        </div>
+                        <input class="profile-edit-input" id="editAgencyPhone" type="number"
+                          data-profile-field="agencyPhone">
+                      </div>
                     </div>
                     <div class="profile-edit-field">
                       <label class="profile-edit-label" for="editAgencyCountry">Country</label>
-                      <input class="profile-edit-input" id="editAgencyCountry" type="text"
-                        data-profile-field="agencyCountry">
+                      <div class="profile-edit-select-wrap">
+                        <select class="profile-edit-select" id="editAgencyCountry"
+                          data-profile-field="agencyCountry">
+                          <option value="" selected>Select</option>
+                        </select>
+                      </div>
                     </div>
                     <div class="profile-edit-field">
                       <label class="profile-edit-label" for="editAgencyWebsite">Website</label>
@@ -567,7 +559,7 @@
                     </div>
                     <div class="profile-edit-field">
                       <label class="profile-edit-label" for="editAgencyTradeLicenseExpiry">Trade License Expiry Date</label>
-                      <input class="profile-edit-input" id="editAgencyTradeLicenseExpiry" type="text"
+                      <input class="profile-edit-input" id="editAgencyTradeLicenseExpiry" type="date"
                         data-profile-field="agencyTradeLicenseExpiry">
                     </div>
                     <div class="profile-edit-field">
@@ -598,8 +590,15 @@
                     </div>
                     <div class="profile-edit-field">
                       <label class="profile-edit-label" for="editAdminPhone">Phone</label>
-                      <input class="profile-edit-input" id="editAdminPhone" type="text"
-                        data-profile-field="adminPhone">
+                      <div class="profile-edit-phone">
+                        <div class="profile-edit-select-wrap">
+                          <select class="profile-edit-select" id="editAdminPhoneCode">
+                            <option value="" selected>Code</option>
+                          </select>
+                        </div>
+                        <input class="profile-edit-input" id="editAdminPhone" type="number"
+                          data-profile-field="adminPhone">
+                      </div>
                     </div>
                     <div class="profile-edit-field">
                       <label class="profile-edit-label" for="editAdminEmail">Email</label>
@@ -624,7 +623,7 @@
                     </div>
                     <div class="profile-edit-field">
                       <label class="profile-edit-label" for="editBankAccountNumber">Account Number</label>
-                      <input class="profile-edit-input" id="editBankAccountNumber" type="text"
+                      <input class="profile-edit-input" id="editBankAccountNumber" type="number"
                         data-profile-field="bankAccountNumber">
                     </div>
                     <div class="profile-edit-field">
@@ -660,7 +659,7 @@
                     </div>
                     <div class="profile-edit-field">
                       <label class="profile-edit-label" for="editCompanyLicenseExpiry">License Expiry Date</label>
-                      <input class="profile-edit-input" id="editCompanyLicenseExpiry" type="text"
+                      <input class="profile-edit-input" id="editCompanyLicenseExpiry" type="date"
                         data-profile-field="companyLicenseExpiry">
                     </div>
                     <div class="profile-edit-field">
@@ -675,7 +674,7 @@
                     </div>
                     <div class="profile-edit-field">
                       <label class="profile-edit-label" for="editCompanyVatExpiry">Vat Certificate Expiry Date</label>
-                      <input class="profile-edit-input" id="editCompanyVatExpiry" type="text"
+                      <input class="profile-edit-input" id="editCompanyVatExpiry" type="date"
                         data-profile-field="companyVatExpiry">
                     </div>
                     <div class="profile-edit-field">
@@ -700,14 +699,14 @@
                     </div>
                     <div class="profile-edit-field">
                       <label class="profile-edit-label" for="editCompanyReraExpiry">Rera Certificate Expiry Date</label>
-                      <input class="profile-edit-input" id="editCompanyReraExpiry" type="text"
+                      <input class="profile-edit-input" id="editCompanyReraExpiry" type="date"
                         data-profile-field="companyReraExpiry">
                     </div>
                   </div>
                 </div>
 
                 <div class="profile-edit-actions">
-                  <button class="profile-edit-submit" type="submit">Submit</button>
+                  <button class="profile-edit-submit" type="submit">Submit For Approval</button>
                 </div>
               </form>
             </div>
@@ -792,6 +791,55 @@
       return `${year}-${month}-${day}`;
     };
 
+    const parseProfileDate = (value) => {
+      const trimmed = String(value || "").trim();
+      if (!trimmed || trimmed.toUpperCase() === "DD.MM.YYYY") {
+        return "";
+      }
+      if (/^\d{4}-\d{2}-\d{2}$/.test(trimmed)) {
+        return trimmed;
+      }
+      const dotMatch = trimmed.match(/^(\d{1,2})\.(\d{1,2})\.(\d{2}|\d{4})$/);
+      if (dotMatch) {
+        const day = dotMatch[1].padStart(2, "0");
+        const month = dotMatch[2].padStart(2, "0");
+        let year = dotMatch[3];
+        if (year.length === 2) {
+          year = `20${year}`;
+        }
+        return `${year}-${month}-${day}`;
+      }
+      const wordMatch = trimmed.match(/^(\d{1,2})\s+([A-Za-z]{3,})\s+(\d{2}|\d{4})$/);
+      if (wordMatch) {
+        const day = wordMatch[1].padStart(2, "0");
+        const monthKey = wordMatch[2].slice(0, 3).toLowerCase();
+        const monthMap = {
+          jan: "01",
+          feb: "02",
+          mar: "03",
+          apr: "04",
+          may: "05",
+          jun: "06",
+          jul: "07",
+          aug: "08",
+          sep: "09",
+          oct: "10",
+          nov: "11",
+          dec: "12",
+        };
+        const month = monthMap[monthKey];
+        if (!month) {
+          return "";
+        }
+        let year = wordMatch[3];
+        if (year.length === 2) {
+          year = `20${year}`;
+        }
+        return `${year}-${month}-${day}`;
+      }
+      return "";
+    };
+
     const openPicker = (picker) => {
       if (typeof picker.showPicker === "function") {
         picker.showPicker();
@@ -838,9 +886,18 @@
     const agentForm = document.getElementById("agentForm");
     const agentsTableBody = document.getElementById("agentsTableBody");
     const agentActionsTemplate = document.querySelector(".agents-table .agent-actions");
+    const agentPhoneCodeSelect = document.getElementById("agentPhoneCode");
     const profileEditButton = document.querySelector("[data-profile-edit]");
     const profileEditModal = document.getElementById("profileEditModal");
     const profileEditForm = document.getElementById("profileEditForm");
+    const agencyCountrySelect = document.getElementById("editAgencyCountry");
+    const agencyPhoneInput = document.getElementById("editAgencyPhone");
+    const agencyPhoneCodeSelect = document.getElementById("editAgencyPhoneCode");
+    const adminPhoneInput = document.getElementById("editAdminPhone");
+    const adminPhoneCodeSelect = document.getElementById("editAdminPhoneCode");
+    const profileEditDateInputs = profileEditForm
+      ? Array.from(profileEditForm.querySelectorAll("input[type='date']"))
+      : [];
     const profileEditCloseButtons = profileEditModal
       ? profileEditModal.querySelectorAll("[data-profile-edit-close]")
       : [];
@@ -939,6 +996,270 @@
       }
     };
 
+    const setSelectOptions = (select, placeholder, options) => {
+      if (!select) {
+        return;
+      }
+      select.innerHTML = "";
+      const placeholderOption = document.createElement("option");
+      placeholderOption.value = "";
+      placeholderOption.textContent = placeholder;
+      placeholderOption.selected = true;
+      select.appendChild(placeholderOption);
+      options.forEach((optionValue) => {
+        if (!optionValue) {
+          return;
+        }
+        const option = document.createElement("option");
+        option.value = optionValue;
+        option.textContent = optionValue;
+        select.appendChild(option);
+      });
+    };
+
+    const setDefaultCode = (select, code) => {
+      if (!select) {
+        return;
+      }
+      const hasOption = Array.from(select.options).some(
+        (option) => option.value === code
+      );
+      if (hasOption) {
+        select.value = code;
+      }
+    };
+
+    let countryDataPromise;
+    let phoneCodeList = null;
+    let pendingAgencyCountry = null;
+
+    const fetchCountryData = async () => {
+      if (!countryDataPromise) {
+        countryDataPromise = (async () => {
+          try {
+            const response = await fetch(
+              "https://restcountries.com/v3.1/all?fields=name,idd",
+              { cache: "no-store" }
+            );
+            if (!response.ok) {
+              return null;
+            }
+            const data = await response.json();
+            return Array.isArray(data) ? data : null;
+          } catch (error) {
+            return null;
+          }
+        })();
+      }
+      return countryDataPromise;
+    };
+
+    const normalizeAgencyCountry = (value) => {
+      const trimmed = String(value || "").trim();
+      if (!trimmed) {
+        return "";
+      }
+      const map = {
+        uae: "United Arab Emirates",
+        uk: "United Kingdom",
+        usa: "United States",
+      };
+      const lowered = trimmed.toLowerCase();
+      return map[lowered] || trimmed;
+    };
+
+    const setAgencyCountryValue = (value) => {
+      if (!agencyCountrySelect) {
+        return;
+      }
+      const normalized = normalizeAgencyCountry(value);
+      if (!normalized) {
+        return;
+      }
+      const options = Array.from(agencyCountrySelect.options);
+      if (options.length <= 1) {
+        pendingAgencyCountry = normalized;
+        return;
+      }
+      const match = options.find(
+        (option) => option.value.toLowerCase() === normalized.toLowerCase()
+      );
+      if (match) {
+        agencyCountrySelect.value = match.value;
+      } else {
+        pendingAgencyCountry = normalized;
+      }
+    };
+
+    const loadAgencyCountries = async () => {
+      if (!agencyCountrySelect) {
+        return;
+      }
+      const fallback = ["United Arab Emirates", "Saudi Arabia", "United Kingdom"];
+      const data = await fetchCountryData();
+      const countries = Array.from(
+        new Set(
+          (data || [])
+            .map((country) => {
+              const name = country && country.name;
+              return name ? name.common || name.official : "";
+            })
+            .filter((value) => value)
+        )
+      ).sort((a, b) => a.localeCompare(b));
+      setSelectOptions(
+        agencyCountrySelect,
+        "Select",
+        countries.length ? countries : fallback
+      );
+      if (pendingAgencyCountry) {
+        const pendingValue = pendingAgencyCountry;
+        pendingAgencyCountry = null;
+        setAgencyCountryValue(pendingValue);
+      }
+    };
+
+    const loadPhoneCodes = async () => {
+      const fallback = ["+971", "+91", "+44"];
+      const data = await fetchCountryData();
+      if (!data) {
+        return fallback;
+      }
+      const codes = new Set();
+      data.forEach((country) => {
+        const idd = country && country.idd;
+        if (!idd || !idd.root) {
+          return;
+        }
+        const root = idd.root;
+        const suffixes = Array.isArray(idd.suffixes) ? idd.suffixes : [];
+        if (!suffixes.length) {
+          codes.add(root);
+          return;
+        }
+        suffixes.forEach((suffix) => {
+          if (suffix) {
+            codes.add(`${root}${suffix}`);
+          }
+        });
+      });
+      const sortedCodes = Array.from(codes).sort((a, b) => {
+        const aNum = parseInt(a.replace(/\D/g, ""), 10);
+        const bNum = parseInt(b.replace(/\D/g, ""), 10);
+        if (Number.isFinite(aNum) && Number.isFinite(bNum) && aNum !== bNum) {
+          return aNum - bNum;
+        }
+        return a.localeCompare(b);
+      });
+      return sortedCodes.length ? sortedCodes : fallback;
+    };
+
+    const setPhoneCodeValue = (select, code) => {
+      if (!select || !code) {
+        return;
+      }
+      const options = Array.from(select.options);
+      if (options.length <= 1) {
+        select.dataset.pendingValue = code;
+        return;
+      }
+      const match = options.find(
+        (option) => option.value.toLowerCase() === code.toLowerCase()
+      );
+      if (match) {
+        select.value = match.value;
+      } else {
+        select.dataset.pendingValue = code;
+      }
+    };
+
+    const splitPhoneValue = (value) => {
+      const trimmed = String(value || "").trim();
+      if (!trimmed) {
+        return { code: "", number: "" };
+      }
+      if (trimmed.startsWith("+")) {
+        if (Array.isArray(phoneCodeList) && phoneCodeList.length) {
+          const match = phoneCodeList
+            .filter((code) => trimmed.startsWith(code))
+            .sort((a, b) => b.length - a.length)[0];
+          if (match) {
+            return {
+              code: match,
+              number: trimmed.slice(match.length).replace(/\D/g, ""),
+            };
+          }
+        }
+        if (trimmed.startsWith("+971")) {
+          return {
+            code: "+971",
+            number: trimmed.slice(4).replace(/\D/g, ""),
+          };
+        }
+      }
+      const parts = trimmed.split(/\s+/);
+      if (parts.length > 1 && /^\+?\d{1,4}$/.test(parts[0])) {
+        const code = parts[0].startsWith("+") ? parts[0] : `+${parts[0]}`;
+        const number = parts.slice(1).join("").replace(/\D/g, "");
+        return { code, number };
+      }
+      return { code: "", number: trimmed.replace(/\D/g, "") };
+    };
+
+    const setPhoneFieldValues = (select, input, value) => {
+      if (!input) {
+        return;
+      }
+      const trimmed = String(value || "").trim();
+      const { code, number } = splitPhoneValue(value);
+      input.value = number;
+      if (code) {
+        setPhoneCodeValue(select, code);
+        return;
+      }
+      if (trimmed.startsWith("+") && !phoneCodeList) {
+        input.dataset.pendingPhoneValue = trimmed;
+      }
+    };
+
+    const loadProfilePhoneCodes = async () => {
+      const selects = [
+        agencyPhoneCodeSelect,
+        adminPhoneCodeSelect,
+        agentPhoneCodeSelect,
+      ].filter(Boolean);
+      if (!selects.length) {
+        return;
+      }
+      const codes = await loadPhoneCodes();
+      phoneCodeList = codes;
+      selects.forEach((select) => {
+        setSelectOptions(select, "Code", codes);
+        const pending = select.dataset.pendingValue;
+        if (pending) {
+          select.dataset.pendingValue = "";
+          setPhoneCodeValue(select, pending);
+        }
+        if (!select.value) {
+          setDefaultCode(select, "+971");
+        }
+      });
+      const pendingAgencyValue = agencyPhoneInput
+        ? agencyPhoneInput.dataset.pendingPhoneValue
+        : "";
+      if (pendingAgencyValue) {
+        delete agencyPhoneInput.dataset.pendingPhoneValue;
+        setPhoneFieldValues(agencyPhoneCodeSelect, agencyPhoneInput, pendingAgencyValue);
+      }
+      const pendingAdminValue = adminPhoneInput
+        ? adminPhoneInput.dataset.pendingPhoneValue
+        : "";
+      if (pendingAdminValue) {
+        delete adminPhoneInput.dataset.pendingPhoneValue;
+        setPhoneFieldValues(adminPhoneCodeSelect, adminPhoneInput, pendingAdminValue);
+      }
+    };
+
     const syncProfileEditForm = () => {
       if (!profileEditForm) {
         return;
@@ -946,11 +1267,28 @@
       const fields = profileEditForm.querySelectorAll("[data-profile-field]");
       fields.forEach((field) => {
         const key = field.dataset.profileField;
+        const profileValue = getProfileValue(key);
         if (field.type === "file") {
           field.value = "";
           return;
         }
-        field.value = getProfileValue(key);
+        if (field === agencyPhoneInput) {
+          setPhoneFieldValues(agencyPhoneCodeSelect, agencyPhoneInput, profileValue);
+          return;
+        }
+        if (field === adminPhoneInput) {
+          setPhoneFieldValues(adminPhoneCodeSelect, adminPhoneInput, profileValue);
+          return;
+        }
+        if (field.type === "date") {
+          field.value = parseProfileDate(profileValue);
+          return;
+        }
+        if (field === agencyCountrySelect) {
+          setAgencyCountryValue(profileValue);
+          return;
+        }
+        field.value = profileValue;
       });
     };
 
@@ -968,9 +1306,57 @@
           }
           return;
         }
+        if (field === agencyPhoneInput) {
+          const number = String(agencyPhoneInput.value || "").trim();
+          const code = agencyPhoneCodeSelect ? agencyPhoneCodeSelect.value.trim() : "";
+          if (number) {
+            setProfileValue(key, `${code || "+971"}${number}`);
+          } else {
+            setProfileValue(key, "");
+          }
+          return;
+        }
+        if (field === adminPhoneInput) {
+          const number = String(adminPhoneInput.value || "").trim();
+          const code = adminPhoneCodeSelect ? adminPhoneCodeSelect.value.trim() : "";
+          if (number) {
+            setProfileValue(key, `${code || "+971"}${number}`);
+          } else {
+            setProfileValue(key, "");
+          }
+          return;
+        }
         setProfileValue(key, field.value.trim());
       });
     };
+
+    loadAgencyCountries();
+    loadProfilePhoneCodes();
+
+    const openDatePicker = (input) => {
+      if (!input) {
+        return;
+      }
+      if (typeof input.showPicker === "function") {
+        input.showPicker();
+      } else {
+        input.focus();
+      }
+    };
+
+    if (profileEditDateInputs.length) {
+      profileEditDateInputs.forEach((input) => {
+        input.addEventListener("click", () => {
+          openDatePicker(input);
+        });
+        input.addEventListener("keydown", (event) => {
+          if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            openDatePicker(input);
+          }
+        });
+      });
+    }
 
     const updateBodyModalState = () => {
       const hasOpenModal =
@@ -1088,14 +1474,14 @@
         }
         const firstName = document.getElementById("agentFirstName").value.trim();
         const lastName = document.getElementById("agentLastName").value.trim();
-        const role = document.getElementById("agentRole").value.trim();
-        const agentId = document.getElementById("agentId").value.trim();
+        // const role = document.getElementById("agentRole").value.trim();
+        // const agentId = document.getElementById("agentId").value.trim();
         const email = document.getElementById("agentEmail").value.trim();
         const phoneCode = document.getElementById("agentPhoneCode").value.trim();
         const phoneNumber = document.getElementById("agentPhone").value.trim();
         const phone = `${phoneCode} ${phoneNumber}`.trim();
 
-        const newRow = buildAgentRow([firstName, lastName, role, agentId, email, phone]);
+        const newRow = buildAgentRow([firstName, lastName,  email, phone]);
         const firstEmptyRow = agentsTableBody.querySelector(".table-row--empty");
         if (firstEmptyRow) {
           agentsTableBody.insertBefore(newRow, firstEmptyRow);

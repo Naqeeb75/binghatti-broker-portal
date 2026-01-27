@@ -259,7 +259,8 @@
 
 .table-row {
   display: grid;
-  grid-template-columns: 90px 90px 1.1fr 1.1fr 1.6fr 1.1fr 120px;
+  /* grid-template-columns: 90px 90px 1.1fr 1.1fr 1.6fr 1.1fr 120px; */
+  grid-template-columns: repeat(5, 1fr);
   align-items: center;
   min-height: 44px;
   padding: 0 16px;
