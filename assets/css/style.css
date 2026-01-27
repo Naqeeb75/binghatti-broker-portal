@@ -73,6 +73,17 @@ body {
     background: rgba(255, 255, 255, 0.16);
 }
 
+.portal-nav .nav-logo:focus,
+.portal-nav .nav-logo:focus-visible {
+    outline: none;
+    box-shadow: none;
+}
+
+.portal-nav .nav-logo img {
+    outline: none;
+    border: 0;
+}
+
 @media (min-width: 1400px) and (hover: hover) and (pointer: fine) {
     .portal-nav .nav-item.dropdown:hover > .dropdown-menu {
         display: block;

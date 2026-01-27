@@ -833,7 +833,7 @@ body.modal-open {
 .agents-table .table-row {
     display: grid;
     /* grid-template-columns: 1.05fr 1.05fr 0.8fr 0.8fr 1.4fr 1.2fr 0.8fr 2.2fr; */
-    grid-template-columns: repeat(6, 1fr);
+    grid-template-columns: repeat(5, 1fr);
     align-items: center;
     min-height: 44px;
     padding: 10px 16px;

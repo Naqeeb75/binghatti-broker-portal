@@ -317,8 +317,8 @@
           <div class="table-frame">
             <div class="table-grid table-grid--agents table-striped">
               <div class="table-row table-header">
-                <span>First Name</span>
-                <span>Last Name</span>
+                <span>Name</span>
+                <!-- <span>Last Name</span> -->
                 <!-- <span>Role</span>
                 <span>Agent Id</span> -->
                 <span>Email</span>
@@ -328,8 +328,8 @@
               </div>
               <div class="table-scroll" id="agentsTableBody">
                 <div class="table-row">
-                  <span>Mohammad</span>
-                  <span>Ahmed</span>
+                  <span>Mohammad Ahmed</span>
+                  <!-- <span></span> -->
                   <span>123@gmail.co</span>
                   <span>+971000000</span>
                   <span class="agent-status">Active</span>
@@ -343,16 +343,16 @@
                       </button> -->
                       <button class="agent-action" type="button" aria-label="Reset password"
                         data-password-trigger>
-                        <div class="icons">
+                        <!-- <div class="icons">
                           <img src="assets/images/password-icon.png" alt="password icon">
-                        </div>
-                        <span>Reset <br>Password</span>
+                        </div> -->
+                        <span><b>Reset <br>Password</b></span>
                       </button>
-                      <button class="agent-action" type="button" aria-label="Activate or deactivate">
-                        <div class="icons">
+                      <button class="agent-action" type="button" aria-label="Deactivate agent" data-agent-toggle>
+                        <!-- <div class="icons">
                           <img src="assets/images/avtar-icon.png" alt="activate icon">
-                        </div>
-                        <span>Activate/<br>Deactivate</span>
+                        </div> -->
+                        <span><b>Deactivate</b></span>
                       </button>
                     </div>
                   </span>
@@ -363,7 +363,7 @@
                   <span>&nbsp;</span>
                   <span>&nbsp;</span>
                   <span>&nbsp;</span>
-                  <span>&nbsp;</span>
+                  <!-- <span>&nbsp;</span> -->
                   <!-- <span>&nbsp;</span>
                   <span>&nbsp;</span> -->
                 </div>
@@ -373,16 +373,6 @@
                   <span>&nbsp;</span>
                   <span>&nbsp;</span>
                   <span>&nbsp;</span>
-                  <span>&nbsp;</span>
-                </div>
-                <div class="table-row table-row--empty" aria-hidden="true">
-                  <span>&nbsp;</span>
-                  <span>&nbsp;</span>
-                  <span>&nbsp;</span>
-                  <span>&nbsp;</span>
-                  <span>&nbsp;</span>
-                  <span>&nbsp;</span>
-                  <span>&nbsp;</span>
                 </div>
                 <div class="table-row table-row--empty" aria-hidden="true">
                   <span>&nbsp;</span>
@@ -398,6 +388,12 @@
                   <span>&nbsp;</span>
                   <span>&nbsp;</span>
                   <span>&nbsp;</span>
+                </div>
+                <div class="table-row table-row--empty" aria-hidden="true">
+                  <span>&nbsp;</span>
+                  <span>&nbsp;</span>
+                  <span>&nbsp;</span>
+                  <span>&nbsp;</span>
                   <span>&nbsp;</span>
                 </div>
                 <div class="table-row table-row--empty" aria-hidden="true">
@@ -406,10 +402,8 @@
                   <span>&nbsp;</span>
                   <span>&nbsp;</span>
                   <span>&nbsp;</span>
-                  <span>&nbsp;</span>
                 </div>
                 <div class="table-row table-row--empty" aria-hidden="true">
-                  <span>&nbsp;</span>
                   <span>&nbsp;</span>
                   <span>&nbsp;</span>
                   <span>&nbsp;</span>
@@ -443,14 +437,14 @@
                     </div>
                   </div>
                   <div class="agent-field">
-                    <label class="agent-label" for="agentFirstName">First Name</label>
+                    <label class="agent-label" for="agentFirstName">Name</label>
                     <input class="agent-input" id="agentFirstName" type="text" placeholder="Subodh" required>
                   </div>
                 </div>
-                <div class="agent-field">
+                <!-- <div class="agent-field">
                   <label class="agent-label" for="agentLastName">Last Name</label>
                   <input class="agent-input" id="agentLastName" type="text" placeholder="Kumar" required>
-                </div>
+                </div> -->
                 <div class="agent-field">
                   <label class="agent-label" for="agentPhone">Phone No</label>
                   <div class="agent-phone">
@@ -459,7 +453,7 @@
                         <option value="" selected>Code</option>
                       </select>
                     </div>
-                    <input class="agent-input" id="agentPhone" type="tel" placeholder="056 00 00 00" required>
+                    <input class="agent-input" id="agentPhone" type="number" placeholder="056 00 00 00" required>
                   </div>
                 </div>
                 <div class="agent-field">
@@ -972,7 +966,47 @@
         actionCell.appendChild(agentActionsTemplate.cloneNode(true));
       }
       row.appendChild(actionCell);
+      syncAgentActionLabel(row);
       return row;
+    };
+
+    const getAgentToggleLabel = (statusText) => {
+      const normalized = String(statusText || "").trim().toLowerCase();
+      const isActive =
+        normalized === "active" ||
+        normalized === "activated";
+      return isActive ? "Deactivate" : "Activate";
+    };
+
+    const syncAgentActionLabel = (row) => {
+      if (!row) {
+        return;
+      }
+      const statusCell = row.querySelector(".agent-status");
+      const toggleButton = row.querySelector("[data-agent-toggle]");
+      if (!toggleButton) {
+        return;
+      }
+      const label = getAgentToggleLabel(statusCell ? statusCell.textContent : "");
+      const labelTarget = toggleButton.querySelector("b") || toggleButton.querySelector("span");
+      if (labelTarget) {
+        labelTarget.textContent = label;
+      } else {
+        toggleButton.textContent = label;
+      }
+      toggleButton.setAttribute("aria-label", `${label} agent`);
+    };
+
+    const syncAgentActionLabels = () => {
+      if (!agentsTableBody) {
+        return;
+      }
+      agentsTableBody.querySelectorAll(".table-row").forEach((row) => {
+        if (row.classList.contains("table-row--empty")) {
+          return;
+        }
+        syncAgentActionLabel(row);
+      });
     };
 
     const getProfileValue = (key) => {
@@ -1332,6 +1366,7 @@
 
     loadAgencyCountries();
     loadProfilePhoneCodes();
+    syncAgentActionLabels();
 
     const openDatePicker = (input) => {
       if (!input) {
@@ -1473,7 +1508,7 @@
           return;
         }
         const firstName = document.getElementById("agentFirstName").value.trim();
-        const lastName = document.getElementById("agentLastName").value.trim();
+        // const lastName = document.getElementById("agentLastName").value.trim();
         // const role = document.getElementById("agentRole").value.trim();
         // const agentId = document.getElementById("agentId").value.trim();
         const email = document.getElementById("agentEmail").value.trim();
@@ -1481,7 +1516,7 @@
         const phoneNumber = document.getElementById("agentPhone").value.trim();
         const phone = `${phoneCode} ${phoneNumber}`.trim();
 
-        const newRow = buildAgentRow([firstName, lastName,  email, phone]);
+        const newRow = buildAgentRow([firstName,  email, phone]);
         const firstEmptyRow = agentsTableBody.querySelector(".table-row--empty");
         if (firstEmptyRow) {
           agentsTableBody.insertBefore(newRow, firstEmptyRow);

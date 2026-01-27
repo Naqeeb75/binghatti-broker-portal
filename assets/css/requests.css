@@ -731,7 +731,7 @@ body.modal-open {
   text-transform: uppercase;
   letter-spacing: 0.7px;
   font-size: 14px;
-  text-align: center;
+  text-align: left;
   outline: none;
 }
 
@@ -747,6 +747,10 @@ body.modal-open {
   appearance: none;
   -webkit-appearance: none;
   padding-right: 42px;
+}
+
+.field-select.is-placeholder {
+  color: rgba(255, 255, 255, 0.45);
 }
 
 .select-wrap {
