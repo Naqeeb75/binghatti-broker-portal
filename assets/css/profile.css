@@ -422,6 +422,13 @@ body.modal-open {
     min-width: 0;
 }
 
+.profile-edit-phone {
+    display: grid;
+    grid-template-columns: 110px minmax(0, 1fr);
+    gap: 10px;
+    align-items: center;
+}
+
 .profile-edit-label {
     font-size: 11px;
     letter-spacing: 0.2em;
@@ -825,7 +832,8 @@ body.modal-open {
 
 .agents-table .table-row {
     display: grid;
-    grid-template-columns: 1.05fr 1.05fr 0.8fr 0.8fr 1.4fr 1.2fr 0.8fr 2.2fr;
+    /* grid-template-columns: 1.05fr 1.05fr 0.8fr 0.8fr 1.4fr 1.2fr 0.8fr 2.2fr; */
+    grid-template-columns: repeat(6, 1fr);
     align-items: center;
     min-height: 44px;
     padding: 10px 16px;
@@ -833,7 +841,7 @@ body.modal-open {
     letter-spacing: 0.2em;
     font-size: 12px;
     color: rgba(255, 255, 255);
-    text-align: left;
+    text-align: center;
 }
 
 .agents-table .table-row span {
@@ -851,9 +859,9 @@ body.modal-open {
     scrollbar-gutter: stable;
 }
 
-.agents-table .table-scroll .table-row {
+/* .agents-table .table-scroll .table-row {
     border-bottom: 1px solid rgba(255, 255, 255, 0.5);
-}
+} */
 
 .agents-table .table-row--empty {
     color: transparent;
@@ -865,7 +873,7 @@ body.modal-open {
 
 .agent-actions-cell {
     display: flex;
-    /* justify-content: center; */
+    justify-content: center;
 }
 
 .agent-actions {

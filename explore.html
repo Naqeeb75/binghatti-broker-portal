@@ -52,20 +52,17 @@
               <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"
                 aria-expanded="false">My Sales</a>
               <ul class="dropdown-menu">
-                <li><a class="dropdown-item" href="commissions.html?status=pending">Pending Commissions</a></li>
-                <li><a class="dropdown-item" href="commissions.html?status=paid">Paid Commissions</a></li>
-                <li><a class="dropdown-item" href="explore.html">Availability</a></li>
                 <li><a class="dropdown-item" href="sales.html?tab=leads">My Leads</a></li>
-                <li><a class="dropdown-item" href="sales.html?tab=opportunity">My Opportunity</a></li>
-                <li><a class="dropdown-item" href="sales.html?tab=offers">Sent Offers</a></li>
+                <li><a class="dropdown-item" href="sales.html?tab=opportunity">My Bookings</a></li>
+                <li><a class="dropdown-item" href="sales.html?tab=offers">My Offers</a></li>
               </ul>
             </li>
             <li class="nav-item">
               <a class="nav-link" href="commissions.html">My Commissions</a>
             </li>
-            <li class="nav-item">
+            <!-- <li class="nav-item">
               <a class="nav-link" href="reports.html">Reports</a>
-            </li>
+            </li> -->
             <li class="nav-item">
               <a class="nav-link" href="requests.html">Requests</a>
             </li>
@@ -152,10 +149,10 @@
         <div class="offer-panel">
           <form class="offer-form" novalidate>
             <div class="offer-grid">
-              <div class="offer-field">
+              <!-- <div class="offer-field">
                 <label class="offer-label" for="offerProject">Project*</label>
                 <input class="offer-control" id="offerProject" type="text" placeholder="Project" readonly />
-              </div>
+              </div> -->
               <div class="offer-field">
                 <label class="offer-label" for="offerUnit">Unit*</label>
                 <div class="select-wrap">
@@ -180,7 +177,7 @@
                   <i class="fa-solid fa-angle-down" aria-hidden="true"></i>
                 </div>
               </div>
-              <div class="offer-field">
+              <!-- <div class="offer-field">
                 <label class="offer-label" for="offerPlanTemplate">Payment Plan Template*</label>
                 <div class="select-wrap">
                   <select class="offer-control offer-select" id="offerPlanTemplate" required>
@@ -191,7 +188,7 @@
                   </select>
                   <i class="fa-solid fa-angle-down" aria-hidden="true"></i>
                 </div>
-              </div>
+              </div> -->
             </div>
             <div class="offer-actions">
               <button class="offer-back" type="button" data-offer-action="back">Back</button>
@@ -225,13 +222,30 @@
                 <div class="register-feedback">Please enter the last name.</div>
               </div>
               <div class="register-field">
+                <label class="register-label" for="registerProject">Project*</label>
+                <div class="select-wrap">
+                  <select class="register-control register-select" id="registerProject" required>
+                    <option value="" selected disabled>Select</option>
+                  </select>
+                  <i class="fa-solid fa-angle-down" aria-hidden="true"></i>
+                </div>
+                <div class="register-feedback">Please select a project.</div>
+              </div>
+              <div class="register-field">
+                <label class="register-label" for="registerUnitType">Unit Type*</label>
+                <div class="select-wrap">
+                  <select class="register-control register-select" id="registerUnitType" required disabled>
+                    <option value="" selected disabled>Select project first</option>
+                  </select>
+                  <i class="fa-solid fa-angle-down" aria-hidden="true"></i>
+                </div>
+                <div class="register-feedback">Please select a unit type.</div>
+              </div>
+              <div class="register-field">
                 <label class="register-label" for="registerResidence">Country of Residence*</label>
                 <div class="select-wrap">
                   <select class="register-control register-select" id="registerResidence" required>
                     <option value="" selected disabled>Select</option>
-                    <option>United Arab Emirates</option>
-                    <option>Saudi Arabia</option>
-                    <option>United Kingdom</option>
                   </select>
                   <i class="fa-solid fa-angle-down" aria-hidden="true"></i>
                 </div>
@@ -305,6 +319,9 @@
       const propertySearchInput = document.querySelector("#propertySearch");
       const minPriceInput = document.querySelector("#minPrice");
       const maxPriceInput = document.querySelector("#maxPrice");
+      const residenceSelect = document.querySelector("#registerResidence");
+      const projectSelect = document.querySelector("#registerProject");
+      const unitTypeSelect = document.querySelector("#registerUnitType");
       const nationalitySelect = document.querySelector("#registerNationality");
       const primaryCodeSelect = document.querySelector("#registerPrimaryCode");
       const secondaryCodeSelect = document.querySelector("#registerSecondaryCode");
@@ -364,7 +381,7 @@
         if (numeric === null) {
           return "";
         }
-        return `Starting ${Math.round(numeric)} SQ FT*`;
+        return `Starting ${Math.round(numeric)} SQFT*`;
       };
 
       const formatUnits = (value) => {
@@ -544,6 +561,8 @@
       };
 
       let countryDataPromise;
+      let projectDataPromise;
+      let projectCatalog = null;
       const fetchCountryData = async () => {
         if (!countryDataPromise) {
           countryDataPromise = (async () => {
@@ -563,6 +582,123 @@
           })();
         }
         return countryDataPromise;
+      };
+
+      const loadResidenceCountries = async () => {
+        const fallback = [
+          "United Arab Emirates",
+          "Saudi Arabia",
+          "United Kingdom",
+        ];
+        const data = await fetchCountryData();
+        if (!data) {
+          return fallback;
+        }
+        const countries = Array.from(
+          new Set(
+            data
+              .map((country) => {
+                const name = country && country.name;
+                return name ? name.common || name.official : "";
+              })
+              .filter((value) => value)
+          )
+        ).sort((a, b) => a.localeCompare(b));
+        return countries.length ? countries : fallback;
+      };
+
+      const uniqueValues = (values) => {
+        const seen = new Set();
+        const result = [];
+        values.forEach((value) => {
+          if (!value || seen.has(value)) {
+            return;
+          }
+          seen.add(value);
+          result.push(value);
+        });
+        return result;
+      };
+
+      const normalizeProjectList = (payload) => {
+        if (Array.isArray(payload)) {
+          return payload;
+        }
+        if (payload && Array.isArray(payload.data)) {
+          return payload.data;
+        }
+        return null;
+      };
+
+      const fetchProjectData = async () => {
+        if (!projectDataPromise) {
+          projectDataPromise = (async () => {
+            const sources = [
+              "project-data.json",
+              "project-detail-data.json",
+              "files/project-detail-data.json",
+            ];
+            for (const source of sources) {
+              try {
+                const response = await fetch(source, { cache: "no-store" });
+                if (!response.ok) {
+                  continue;
+                }
+                const payload = await response.json();
+                const list = normalizeProjectList(payload);
+                if (list) {
+                  return list;
+                }
+              } catch (error) {
+                continue;
+              }
+            }
+            return null;
+          })();
+        }
+        return projectDataPromise;
+      };
+
+      const loadProjectCatalog = async () => {
+        const data = await fetchProjectData();
+        if (!data) {
+          return null;
+        }
+        const unitsByProject = new Map();
+        const projectNames = [];
+        data.forEach((project) => {
+          const projectName =
+            project && (project.ProjectName || project.projectName || project.name);
+          if (!projectName || unitsByProject.has(projectName)) {
+            return;
+          }
+          const units = project && (project.Units || project.units);
+          const unitNames = uniqueValues(
+            (Array.isArray(units) ? units : []).map(
+              (unit) =>
+                unit && (unit.UnitTypeName || unit.unitTypeName || unit.name)
+            )
+          );
+          unitsByProject.set(projectName, unitNames);
+          projectNames.push(projectName);
+        });
+        return { projectNames, unitsByProject };
+      };
+
+      const setUnitTypeOptions = (projectName) => {
+        if (!unitTypeSelect) {
+          return;
+        }
+        if (!projectCatalog || !projectName) {
+          setSelectOptions(unitTypeSelect, "Select project first", []);
+          unitTypeSelect.disabled = true;
+          return;
+        }
+        const unitTypes =
+          projectCatalog.unitsByProject.get(projectName) || [];
+        const placeholder = unitTypes.length ? "Select" : "No unit types available";
+        setSelectOptions(unitTypeSelect, placeholder, unitTypes);
+        unitTypeSelect.disabled = unitTypes.length === 0;
       };
 
       const loadNationalities = async () => {
@@ -674,7 +810,7 @@
                     data-href="${item.detailUrl}">View Property</button>
                   <button class="action-pill" type="button" data-action="generate-offer"
                     data-project="${item.project}">Generate Offer</button>
-                  <button class="action-pill" type="button" data-action="register">Register</button>
+                  <button class="action-pill" type="button" data-action="register">Register New Lead</button>
                 </div>
               </div>
             </article>
@@ -746,6 +882,19 @@
       setSelectOptions(projectFilter, "Project", uniqueProjects);
       setSelectOptions(unitTypeFilter, "Unit Type", uniqueUnitTypes);
       setSelectOptions(locationFilter, "Location", uniqueLocations);
+      if (residenceSelect) {
+        const countries = await loadResidenceCountries();
+        setSelectOptions(residenceSelect, "Select", countries);
+      }
+      if (projectSelect) {
+        projectCatalog = await loadProjectCatalog();
+        if (projectCatalog && projectCatalog.projectNames.length) {
+          setSelectOptions(projectSelect, "Select", projectCatalog.projectNames);
+        } else {
+          setSelectOptions(projectSelect, "Select", []);
+        }
+        setUnitTypeOptions(projectSelect.value);
+      }
       if (nationalitySelect) {
         const nationalities = await loadNationalities();
         setSelectOptions(nationalitySelect, "Select", nationalities);
@@ -781,6 +930,11 @@
       }
       if (locationFilter) {
         locationFilter.addEventListener("change", applyFilters);
+      }
+      if (projectSelect) {
+        projectSelect.addEventListener("change", () => {
+          setUnitTypeOptions(projectSelect.value);
+        });
       }
       if (propertySearchInput) {
         propertySearchInput.addEventListener("input", applyFilters);
